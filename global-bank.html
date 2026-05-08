@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Global Bank — Habbo's Premier Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--bg:#04060f;--bg2:#070d1f;--bg3:#0a1228;
+--gold:#d4a843;--gold2:#f0c060;--gold3:#ffd700;
+--blue:#00bfff;--blue2:#00e5ff;--blue3:#60cfff;
+--green:#00ff9d;--red:#ff4060;
+--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+--border:rgba(212,168,67,0.2);--border2:rgba(0,191,255,0.2);
+--text:#e8e8f0;--text2:#9090b0;--text3:#5a5a80;
+--font-head:'Orbitron',monospace;--font-body:'Rajdhani',sans-serif;--font-mono:'Space Mono',monospace;
+--radius:12px;--radius2:20px;--shadow:0 8px 32px rgba(0,0,0,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;overflow-x:hidden;min-height:100vh;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* BACKGROUND GRID */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(212,168,67,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,67,0.03) 1px,transparent 1px);
+  background-size:60px 60px;}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12;animation:orb-float 12s ease-in-out infinite;}
+.orb1{width:600px;height:600px;background:var(--gold);top:-200px;left:-200px;animation-delay:0s;}
+.orb2{width:500px;height:500px;background:var(--blue);top:40%;right:-150px;animation-delay:-4s;}
+.orb3{width:400px;height:400px;background:var(--green);bottom:-100px;left:30%;animation-delay:-8s;}
+@keyframes orb-float{0%,100%{transform:translate(0,0);}33%{transform:translate(30px,-40px);}66%{transform:translate(-20px,30px);}}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;
+  background:rgba(4,6,15,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:20px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+.logo-icon{width:42px;height:42px;border-radius:10px;overflow:hidden;
+  box-shadow:0 0 20px rgba(212,168,67,0.4);}
+.logo-icon img{width:100%;height:100%;object-fit:cover;display:block;}
+.logo-text{font-family:var(--font-head);font-size:1.1rem;font-weight:700;
+  background:linear-gradient(90deg,var(--gold2),var(--blue2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.logo-sub{font-size:0.65rem;color:var(--text3);font-family:var(--font-mono);letter-spacing:2px;display:block;margin-top:-2px;}
+nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap;}
+.nav-btn{background:none;border:none;color:var(--text2);font-family:var(--font-body);font-size:0.9rem;font-weight:600;
+  padding:8px 16px;border-radius:8px;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px;position:relative;}
+.nav-btn:hover,.nav-btn.active{color:var(--gold);background:rgba(212,168,67,0.08);}
+.nav-btn.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:20px;height:2px;background:var(--gold);border-radius:2px;}
+.nav-actions{display:flex;gap:10px;flex-shrink:0;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:var(--radius);
+  font-family:var(--font-body);font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.25s;
+  border:1px solid transparent;letter-spacing:0.5px;text-decoration:none;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border-color:var(--gold);}
+.btn-gold:hover{box-shadow:0 0 20px rgba(212,168,67,0.5);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--blue2);border-color:var(--blue2);}
+.btn-outline:hover{background:rgba(0,229,255,0.1);box-shadow:0 0 15px rgba(0,229,255,0.2);}
+.btn-ghost{background:var(--glass2);color:var(--text);border-color:var(--border);}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:var(--gold);}
+.btn-sm{padding:6px 14px;font-size:0.8rem;}
+.btn-danger{background:rgba(255,64,96,0.15);color:var(--red);border-color:rgba(255,64,96,0.3);}
+.btn-danger:hover{background:rgba(255,64,96,0.25);}
+.btn-green{background:rgba(0,255,157,0.1);color:var(--green);border-color:rgba(0,255,157,0.3);}
+.btn-green:hover{background:rgba(0,255,157,0.2);}
+.hamburger{display:none;background:none;border:1px solid var(--border);color:var(--text);
+  padding:8px;border-radius:8px;cursor:pointer;font-size:1.2rem;}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:70px;position:relative;z-index:1;}
+.page.active{display:block;}
+
+/* ============ HOME PAGE ============ */
+.hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 24px;text-align:center;position:relative;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,168,67,0.1);
+  border:1px solid rgba(212,168,67,0.3);border-radius:100px;padding:6px 16px;margin-bottom:28px;
+  font-size:0.8rem;font-family:var(--font-mono);color:var(--gold);letter-spacing:1px;
+  animation:fade-in 0.6s ease both;}
+.hero-badge .dot{width:6px;height:6px;background:var(--green);border-radius:50%;
+  box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;}
+.hero-title{font-family:var(--font-head);font-size:clamp(2.5rem,7vw,5.5rem);font-weight:900;line-height:1.05;
+  margin-bottom:20px;animation:slide-up 0.7s ease 0.1s both;}
+.hero-title span{background:linear-gradient(135deg,var(--gold2),var(--blue2),var(--gold));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;
+  animation:grad-shift 4s ease infinite;}
+@keyframes grad-shift{0%,100%{background-position:0%}50%{background-position:100%}}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--text2);max-width:600px;margin:0 auto 40px;
+  line-height:1.6;animation:slide-up 0.7s ease 0.2s both;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:slide-up 0.7s ease 0.3s both;margin-bottom:60px;}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;
+  width:100%;max-width:900px;animation:slide-up 0.7s ease 0.4s both;}
+.stat-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:24px 20px;text-align:center;backdrop-filter:blur(12px);transition:all 0.3s;}
+.stat-card:hover{border-color:var(--gold);box-shadow:0 0 20px rgba(212,168,67,0.15);transform:translateY(-4px);}
+.stat-num{font-family:var(--font-head);font-size:2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--gold2),var(--blue2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-label{color:var(--text2);font-size:0.85rem;margin-top:4px;letter-spacing:1px;}
+.stat-icon{font-size:1.5rem;margin-bottom:8px;}
+
+/* TICKER */
+.ticker-wrap{background:rgba(212,168,67,0.08);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:10px 0;overflow:hidden;position:relative;}
+.ticker{display:flex;animation:ticker 30s linear infinite;white-space:nowrap;}
+.ticker-item{padding:0 40px;font-family:var(--font-mono);font-size:0.8rem;color:var(--gold);
+  display:flex;align-items:center;gap:12px;}
+.ticker-item::before{content:'◆';}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:80px 24px;max-width:1200px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:50px;}
+.section-tag{font-family:var(--font-mono);font-size:0.75rem;color:var(--blue2);letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;
+  background:linear-gradient(135deg,var(--text),var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.section-desc{color:var(--text2);max-width:500px;margin:12px auto 0;line-height:1.6;}
+
+/* CARDS */
+.card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:28px;backdrop-filter:blur(12px);transition:all 0.3s;}
+.card:hover{border-color:rgba(212,168,67,0.4);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+.card-title{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:8px;}
+.card-text{color:var(--text2);font-size:0.9rem;line-height:1.6;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;}
+
+/* ANNOUNCEMENTS */
+.announce-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:20px 24px;display:flex;gap:16px;align-items:flex-start;transition:all 0.3s;backdrop-filter:blur(12px);}
+.announce-card:hover{border-color:var(--gold);transform:translateX(4px);}
+.announce-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;}
+.announce-info .tag{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:2px;margin-bottom:4px;}
+.announce-info h4{font-family:var(--font-head);font-size:0.9rem;margin-bottom:4px;}
+.announce-info p{color:var(--text2);font-size:0.85rem;line-height:1.5;}
+.announce-meta{color:var(--text3);font-size:0.75rem;margin-top:8px;font-family:var(--font-mono);}
+
+/* RANK TABLE */
+.rank-table{width:100%;border-collapse:collapse;}
+.rank-table th{background:rgba(212,168,67,0.1);color:var(--gold);font-family:var(--font-head);
+  font-size:0.75rem;letter-spacing:2px;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.rank-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.9rem;
+  color:var(--text2);transition:all 0.2s;}
+.rank-table tr:hover td{background:rgba(255,255,255,0.03);color:var(--text);}
+.rank-badge{display:inline-flex;align-items:center;gap:8px;}
+.rank-dot{width:10px;height:10px;border-radius:50%;}
+.rank-name{font-weight:700;color:var(--text);}
+
+/* PAY TABLE */
+.pay-card{background:linear-gradient(135deg,rgba(212,168,67,0.06),rgba(0,191,255,0.06));
+  border:1px solid var(--border);border-radius:var(--radius2);padding:24px;text-align:center;}
+.pay-amount{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--gold);}
+.pay-period{color:var(--text2);font-size:0.85rem;margin-top:4px;}
+.pay-label{color:var(--text3);font-size:0.8rem;margin-bottom:8px;letter-spacing:1px;font-family:var(--font-mono);}
+
+/* SPOTLIGHT */
+.spotlight-card{background:linear-gradient(135deg,rgba(212,168,67,0.08),rgba(0,229,255,0.05));
+  border:1px solid var(--border);border-radius:var(--radius2);padding:28px;display:flex;gap:20px;align-items:center;
+  backdrop-filter:blur(12px);}
+.avatar-wrap{width:80px;height:80px;border-radius:16px;overflow:hidden;flex-shrink:0;
+  border:2px solid var(--gold);box-shadow:0 0 20px rgba(212,168,67,0.3);}
+.avatar-wrap img{width:100%;height:100%;object-fit:cover;}
+.avatar-placeholder{width:100%;height:100%;background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  display:flex;align-items:center;justify-content:center;font-size:2rem;}
+
+/* DIVISION CARDS */
+.div-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);padding:28px;
+  backdrop-filter:blur(12px);transition:all 0.3s;position:relative;overflow:hidden;cursor:pointer;}
+.div-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--blue2));transform:scaleX(0);transition:transform 0.3s;}
+.div-card:hover::before{transform:scaleX(1);}
+.div-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+.div-icon{font-size:2.5rem;margin-bottom:16px;}
+.div-name{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--gold);}
+.div-desc{color:var(--text2);font-size:0.875rem;line-height:1.6;margin-bottom:16px;}
+.div-meta{display:flex;gap:12px;flex-wrap:wrap;}
+.div-tag{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.2);color:var(--blue2);
+  border-radius:100px;padding:4px 12px;font-size:0.75rem;font-family:var(--font-mono);}
+
+/* ============ PORTAL ============ */
+.portal-container{max-width:480px;margin:0 auto;padding:100px 24px 60px;}
+.portal-card{background:rgba(7,13,31,0.9);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:40px;backdrop-filter:blur(20px);}
+.portal-logo{text-align:center;margin-bottom:32px;}
+.portal-logo .icon{width:64px;height:64px;border-radius:16px;overflow:hidden;
+  margin:0 auto 12px;box-shadow:0 0 30px rgba(212,168,67,0.4);}
+.portal-logo .icon img{width:100%;height:100%;object-fit:cover;display:block;}
+.portal-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;text-align:center;margin-bottom:6px;}
+.portal-sub{color:var(--text2);font-size:0.85rem;text-align:center;margin-bottom:28px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-size:0.8rem;font-weight:700;letter-spacing:1px;color:var(--text2);
+  margin-bottom:8px;font-family:var(--font-mono);}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);padding:12px 16px;color:var(--text);font-family:var(--font-body);font-size:0.95rem;
+  outline:none;transition:all 0.2s;}
+.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,67,0.1);}
+.form-input::placeholder{color:var(--text3);}
+.form-hint{font-size:0.78rem;color:var(--text3);margin-top:6px;}
+.portal-divider{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--text3);font-size:0.8rem;}
+.portal-divider::before,.portal-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.08);}
+.portal-tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:var(--radius);padding:4px;margin-bottom:28px;}
+.portal-tab{flex:1;padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-weight:700;
+  font-size:0.85rem;transition:all 0.2s;color:var(--text2);}
+.portal-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;}
+.alert{padding:12px 16px;border-radius:var(--radius);font-size:0.85rem;margin-bottom:16px;display:none;}
+.alert-success{background:rgba(0,255,157,0.1);border:1px solid rgba(0,255,157,0.3);color:var(--green);}
+.alert-error{background:rgba(255,64,96,0.1);border:1px solid rgba(255,64,96,0.3);color:var(--red);}
+.alert-info{background:rgba(0,191,255,0.1);border:1px solid rgba(0,191,255,0.3);color:var(--blue2);}
+
+/* ============ DASHBOARD ============ */
+.dashboard{display:none;padding:24px;max-width:1300px;margin:0 auto;}
+.dashboard.active{display:block;}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:gap;}
+.dash-welcome{font-family:var(--font-head);font-size:1.4rem;font-weight:700;}
+.dash-welcome span{color:var(--gold);}
+.dash-grid{display:grid;grid-template-columns:280px 1fr;gap:24px;}
+.dash-sidebar{display:flex;flex-direction:column;gap:12px;}
+.profile-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:24px;text-align:center;backdrop-filter:blur(12px);}
+.profile-avatar{width:80px;height:80px;border-radius:50%;border:3px solid var(--gold);
+  margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem;
+  background:var(--bg3);box-shadow:0 0 20px rgba(212,168,67,0.3);}
+.profile-name{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:4px;}
+.profile-rank{color:var(--gold);font-size:0.8rem;font-family:var(--font-mono);letter-spacing:1px;}
+.profile-motto{color:var(--text2);font-size:0.8rem;margin:8px 0;font-style:italic;}
+.online-badge{display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--green);}
+.online-badge .dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);}
+.sidebar-menu{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  overflow:hidden;backdrop-filter:blur(12px);}
+.sidebar-item{padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:all 0.2s;color:var(--text2);font-weight:600;font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.04);}
+.sidebar-item:last-child{border-bottom:none;}
+.sidebar-item:hover,.sidebar-item.active{background:rgba(212,168,67,0.08);color:var(--gold);}
+.sidebar-item .icon{width:20px;text-align:center;}
+.dash-main{display:flex;flex-direction:column;gap:20px;}
+.dash-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;}
+.mini-stat{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(12px);}
+.mini-stat-val{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--gold);}
+.mini-stat-label{color:var(--text3);font-size:0.78rem;letter-spacing:1px;margin-top:4px;}
+.progress-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:8px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--blue2));border-radius:3px;}
+.activity-log{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:20px;backdrop-filter:blur(12px);}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04);align-items:flex-start;}
+.activity-item:last-child{border-bottom:none;}
+.activity-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.activity-text{flex:1;font-size:0.875rem;color:var(--text2);}
+.activity-time{font-family:var(--font-mono);font-size:0.75rem;color:var(--text3);flex-shrink:0;}
+
+/* ============ SECURITY TOOL ============ */
+.security-search{max-width:700px;margin:0 auto;padding:80px 24px;}
+.search-box{display:flex;gap:12px;margin-bottom:32px;}
+.search-input{flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 20px;color:var(--text);font-family:var(--font-body);font-size:1rem;outline:none;}
+.search-input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(0,229,255,0.1);}
+.result-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:28px;backdrop-filter:blur(12px);}
+.status-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;
+  font-family:var(--font-mono);font-size:0.8rem;font-weight:700;letter-spacing:1px;}
+.status-authorized{background:rgba(0,255,157,0.1);border:1px solid rgba(0,255,157,0.3);color:var(--green);}
+.status-unauthorized{background:rgba(255,64,96,0.1);border:1px solid rgba(255,64,96,0.3);color:var(--red);}
+.status-banned{background:rgba(255,64,96,0.2);border:1px solid var(--red);color:var(--red);}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
+.info-item label{font-size:0.75rem;color:var(--text3);letter-spacing:1px;font-family:var(--font-mono);}
+.info-item value,.info-item .val{display:block;font-weight:600;margin-top:4px;color:var(--text);}
+
+/* ============ ADMIN ============ */
+.admin-panel{padding:24px;max-width:1300px;margin:0 auto;}
+.admin-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:16px;}
+.admin-tab{background:var(--glass);border:1px solid var(--border);color:var(--text2);padding:10px 20px;
+  border-radius:var(--radius);cursor:pointer;font-weight:600;font-size:0.85rem;transition:all 0.2s;}
+.admin-tab:hover,.admin-tab.active{background:rgba(212,168,67,0.1);border-color:var(--gold);color:var(--gold);}
+.admin-content{display:none;}
+.admin-content.active{display:block;}
+.data-table{width:100%;border-collapse:collapse;font-size:0.875rem;}
+.data-table th{background:rgba(255,255,255,0.04);color:var(--text2);font-family:var(--font-mono);
+  font-size:0.75rem;letter-spacing:1px;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.data-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text2);}
+.data-table tr:hover td{background:rgba(255,255,255,0.02);}
+.table-wrap{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  overflow:hidden;backdrop-filter:blur(12px);overflow-x:auto;}
+
+/* STAFF PAGE */
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.staff-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:24px;text-align:center;backdrop-filter:blur(12px);transition:all 0.3s;cursor:pointer;}
+.staff-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+.staff-avatar{width:70px;height:70px;border-radius:50%;border:2px solid var(--gold);margin:0 auto 12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:var(--bg3);}
+.staff-name{font-family:var(--font-head);font-size:0.9rem;font-weight:700;margin-bottom:4px;}
+.staff-rank-badge{display:inline-block;padding:4px 12px;border-radius:100px;font-size:0.72rem;
+  font-family:var(--font-mono);letter-spacing:1px;margin-bottom:8px;}
+.staff-motto{color:var(--text3);font-size:0.8rem;font-style:italic;}
+.staff-online{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:0.75rem;}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.8);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:36px;max-width:600px;width:90%;max-height:90vh;overflow-y:auto;
+  transform:scale(0.95) translateY(20px);transition:transform 0.3s;}
+.modal.open .modal-box{transform:scale(1) translateY(0);}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.modal-title{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:var(--gold);}
+.modal-close{background:none;border:1px solid var(--border);color:var(--text2);width:36px;height:36px;
+  border-radius:8px;cursor:pointer;font-size:1.1rem;transition:all 0.2s;}
+.modal-close:hover{border-color:var(--red);color:var(--red);}
+
+/* TRAINING PAGE */
+.training-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:24px;backdrop-filter:blur(12px);}
+.pass-badge{background:rgba(0,255,157,0.1);border:1px solid rgba(0,255,157,0.3);color:var(--green);
+  padding:4px 12px;border-radius:100px;font-size:0.75rem;font-family:var(--font-mono);}
+.fail-badge{background:rgba(255,64,96,0.1);border:1px solid rgba(255,64,96,0.3);color:var(--red);
+  padding:4px 12px;border-radius:100px;font-size:0.75rem;font-family:var(--font-mono);}
+.pending-badge{background:rgba(212,168,67,0.1);border:1px solid var(--border);color:var(--gold);
+  padding:4px 12px;border-radius:100px;font-size:0.75rem;font-family:var(--font-mono);}
+
+/* NOTIFICATIONS */
+.notif-panel{position:fixed;top:70px;right:0;width:340px;background:var(--bg2);
+  border-left:1px solid var(--border);border-bottom:1px solid var(--border);
+  height:calc(100vh - 70px);z-index:900;transform:translateX(100%);transition:transform 0.3s;
+  overflow-y:auto;padding:20px;}
+.notif-panel.open{transform:translateX(0);}
+.notif-item{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin-bottom:10px;backdrop-filter:blur(12px);}
+.notif-title{font-weight:700;font-size:0.875rem;margin-bottom:4px;}
+.notif-text{color:var(--text2);font-size:0.8rem;line-height:1.4;}
+.notif-time{color:var(--text3);font-size:0.72rem;margin-top:6px;font-family:var(--font-mono);}
+.notif-badge{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;
+  position:absolute;top:-4px;right:-4px;}
+.notif-btn{position:relative;background:none;border:1px solid var(--border);color:var(--text);
+  width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:1rem;transition:all 0.2s;}
+.notif-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* MOBILE NAV */
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(4,6,15,0.97);
+  border-bottom:1px solid var(--border);z-index:900;padding:16px;flex-direction:column;gap:8px;}
+.mobile-menu.open{display:flex;}
+.mobile-nav-btn{background:var(--glass);border:1px solid var(--border);color:var(--text);
+  padding:12px 20px;border-radius:var(--radius);cursor:pointer;font-weight:700;
+  font-family:var(--font-body);font-size:0.95rem;text-align:left;transition:all 0.2s;}
+.mobile-nav-btn:hover,.mobile-nav-btn.active{background:rgba(212,168,67,0.1);border-color:var(--gold);color:var(--gold);}
+
+/* EVENT CALENDAR */
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-header{font-family:var(--font-mono);font-size:0.72rem;color:var(--text3);text-align:center;padding:8px 0;letter-spacing:1px;}
+.cal-day{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);
+  border-radius:8px;padding:8px;min-height:70px;font-size:0.8rem;color:var(--text3);transition:all 0.2s;}
+.cal-day:hover{border-color:var(--border);background:var(--glass);}
+.cal-day.today{border-color:var(--gold);color:var(--gold);}
+.cal-day .day-num{font-family:var(--font-head);font-size:0.9rem;font-weight:700;margin-bottom:4px;}
+.cal-event{background:rgba(0,191,255,0.1);border-radius:4px;padding:2px 6px;font-size:0.65rem;
+  color:var(--blue2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cal-event.gold{background:rgba(212,168,67,0.1);color:var(--gold);}
+
+/* LEADERBOARD */
+.leaderboard-item{display:flex;align-items:center;gap:16px;padding:16px 20px;
+  background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  backdrop-filter:blur(12px);transition:all 0.2s;}
+.leaderboard-item:hover{border-color:var(--gold);}
+.lb-rank{font-family:var(--font-head);font-size:1.2rem;font-weight:800;width:30px;text-align:center;}
+.lb-rank.first{color:var(--gold);}
+.lb-rank.second{color:#c0c0c0;}
+.lb-rank.third{color:#cd7f32;}
+.lb-avatar{width:44px;height:44px;border-radius:50%;background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid var(--border);flex-shrink:0;}
+.lb-info{flex:1;}
+.lb-name{font-weight:700;}
+.lb-rank-label{font-size:0.78rem;color:var(--text2);}
+.lb-score{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--gold);}
+
+/* MISC */
+.badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:0.72rem;
+  font-family:var(--font-mono);letter-spacing:1px;font-weight:700;}
+.badge-gold{background:rgba(212,168,67,0.15);color:var(--gold);border:1px solid rgba(212,168,67,0.3);}
+.badge-blue{background:rgba(0,191,255,0.1);color:var(--blue2);border:1px solid rgba(0,191,255,0.2);}
+.badge-green{background:rgba(0,255,157,0.1);color:var(--green);border:1px solid rgba(0,255,157,0.2);}
+.badge-red{background:rgba(255,64,96,0.1);color:var(--red);border:1px solid rgba(255,64,96,0.2);}
+.separator{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:40px 0;}
+.text-gold{color:var(--gold);}
+.text-blue{color:var(--blue2);}
+.text-green{color:var(--green);}
+.text-red{color:var(--red);}
+.text-muted{color:var(--text2);}
+.flex-between{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.flex-gap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.mt-16{margin-top:16px;}
+.mt-24{margin-top:24px;}
+.mb-24{margin-bottom:24px;}
+.w-full{width:100%;}
+.discord-widget{background:linear-gradient(135deg,rgba(88,101,242,0.15),rgba(88,101,242,0.05));
+  border:1px solid rgba(88,101,242,0.3);border-radius:var(--radius2);padding:24px;text-align:center;
+  backdrop-filter:blur(12px);}
+.discord-icon{font-size:2.5rem;margin-bottom:12px;}
+.discord-name{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:6px;}
+.discord-desc{color:var(--text2);font-size:0.85rem;margin-bottom:16px;}
+
+/* FOOTER */
+footer{background:rgba(4,6,15,0.95);border-top:1px solid var(--border);padding:50px 24px 30px;
+  position:relative;z-index:1;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;max-width:1200px;margin:0 auto 40px;}
+.footer-brand .logo-text{font-family:var(--font-head);font-size:1.2rem;font-weight:700;
+  background:linear-gradient(90deg,var(--gold2),var(--blue2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-brand p{color:var(--text3);font-size:0.85rem;margin-top:12px;line-height:1.6;}
+.footer-col h4{font-family:var(--font-head);font-size:0.85rem;color:var(--gold);margin-bottom:16px;letter-spacing:1px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-links a,.footer-link-btn{color:var(--text2);font-size:0.875rem;text-decoration:none;
+  cursor:pointer;background:none;border:none;transition:color 0.2s;text-align:left;}
+.footer-links a:hover,.footer-link-btn:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;max-width:1200px;
+  margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{color:var(--text3);font-size:0.8rem;font-family:var(--font-mono);}
+
+/* ANIMATIONS */
+@keyframes fade-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slide-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 20px rgba(212,168,67,0.3)}50%{box-shadow:0 0 40px rgba(212,168,67,0.6)}}
+.glow{animation:glow-pulse 2s ease infinite;}
+.shimmer{position:relative;overflow:hidden;}
+.shimmer::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);
+  animation:shimmer 2s infinite;}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.fade-in{animation:fade-in 0.5s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{display:none;}
+  .hamburger{display:block;}
+  .nav-actions .btn:not(.btn-gold){display:none;}
+  .dash-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .dash-sidebar{display:none;}
+}
+@media(max-width:600px){
+  .hero-btns .btn:not(:first-child):not(:last-child){display:none;}
+  .section{padding:50px 16px;}
+  header{padding:0 16px;}
+  .hero{padding:40px 16px;}
+  .admin-tabs{gap:6px;}
+}
+
+/* LOADING */
+.loader{display:inline-block;width:20px;height:20px;border:2px solid rgba(212,168,67,0.3);
+  border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;}
+</style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="flex-between mb-24">
+    <h3 style="font-family:var(--font-head);font-size:1rem;">Notifications</h3>
+    <button class="btn btn-sm btn-ghost" onclick="clearNotifs()">✕ Clear All</button>
+  </div>
+  <div id="notifList">
+    <div style="text-align:center;color:var(--text3);padding:40px 0;font-size:0.85rem;">No notifications yet.</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#" onclick="showPage('home');return false;">
+    <div class="logo-icon"><img src="PNG/WhatsApp Image 2026-05-08 at 5.16.09 PM.jpeg" alt="Global Bank Logo"/></div>
+    <div>
+      <div class="logo-text">GLOBAL BANK</div>
+      <span class="logo-sub">HABBO AGENCY</span>
+    </div>
+  </a>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('home');setActive(this)">Home</button>
+    <button class="nav-btn" onclick="showPage('portal');setActive(this)">Portal</button>
+    <button class="nav-btn" onclick="showPage('divisions');setActive(this)">Divisions</button>
+    <button class="nav-btn" onclick="showPage('staff');setActive(this)">Staff</button>
+    <button class="nav-btn" onclick="showPage('ranks');setActive(this)">Ranks</button>
+    <button class="nav-btn" onclick="showPage('training');setActive(this)">Training</button>
+    <button class="nav-btn" onclick="showPage('security');setActive(this)">Security</button>
+    <button class="nav-btn" onclick="showPage('events');setActive(this)">Events</button>
+  </nav>
+  <div class="nav-actions" style="display:flex;gap:8px;align-items:center;">
+    <div style="position:relative;">
+      <button class="notif-btn" onclick="toggleNotif()" title="Notifications">🔔
+        <span class="notif-badge">4</span>
+      </button>
+    </div>
+    <button class="btn btn-gold btn-sm" id="loginBtn" onclick="showPage('portal');setActivePage('portal')">Login / Register</button>
+    <button class="btn btn-ghost btn-sm" style="display:none;" id="adminBtn" onclick="showPage('admin');setActivePage('admin')">⚙ Admin</button>
+    <button class="btn btn-danger btn-sm" style="display:none;" id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+  <button class="hamburger" onclick="toggleMobile()">☰</button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-nav-btn active" onclick="showPage('home');closeMobile()">🏠 Home</button>
+  <button class="mobile-nav-btn" onclick="showPage('portal');closeMobile()">👤 Portal</button>
+  <button class="mobile-nav-btn" onclick="showPage('divisions');closeMobile()">🏢 Divisions</button>
+  <button class="mobile-nav-btn" onclick="showPage('staff');closeMobile()">👥 Staff</button>
+  <button class="mobile-nav-btn" onclick="showPage('ranks');closeMobile()">🎖 Ranks</button>
+  <button class="mobile-nav-btn" onclick="showPage('training');closeMobile()">📚 Training</button>
+  <button class="mobile-nav-btn" onclick="showPage('security');closeMobile()">🔒 Security</button>
+  <button class="mobile-nav-btn" onclick="showPage('events');closeMobile()">📅 Events</button>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Global Bank is HIRING — Apply Now!</span>
+      <span class="ticker-item">New Promotion: 3 employees promoted this week</span>
+      <span class="ticker-item">Training Session — Saturday 3PM GMT</span>
+      <span class="ticker-item">Events Team launching new events!</span>
+      <span class="ticker-item">Employee of the Month: TBA</span>
+      <span class="ticker-item">Discord: discord.gg/globalbank</span>
+      <span class="ticker-item">Global Bank is HIRING — Apply Now!</span>
+      <span class="ticker-item">New Promotion: Check the portal for updates</span>
+      <span class="ticker-item">Training Session — Saturday 3PM GMT</span>
+      <span class="ticker-item">Events Team launching new events!</span>
+      <span class="ticker-item">Employee of the Month: TBA</span>
+      <span class="ticker-item">Discord: discord.gg/globalbank</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span> NOW ACCEPTING APPLICATIONS</div>
+    <h1 class="hero-title"><span>GLOBAL BANK</span><br>Habbo's Premier Agency</h1>
+    <p class="hero-sub">Join the most prestigious financial agency in Habbo Hotel. Professional ranks, structured career growth, and an elite community.</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" onclick="showPage('portal')">🚀 Join Now</button>
+      <button class="btn btn-outline" onclick="showPage('portal')">👤 Employee Login</button>
+      <button class="btn btn-ghost" onclick="showPage('ranks')">🎖 View Ranks</button>
+      <button class="btn btn-ghost" onclick="showPage('divisions')">🏢 Divisions</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-num" id="counter1">0</div>
+        <div class="stat-label">TOTAL MEMBERS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🟢</div>
+        <div class="stat-num" id="counter2">0</div>
+        <div class="stat-label">ONLINE NOW</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-num" id="counter3">0</div>
+        <div class="stat-label">PROMOTIONS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-num" id="counter4">0</div>
+        <div class="stat-label">EVENTS HOSTED</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-num" id="counter5">0</div>
+        <div class="stat-label">TRAININGS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">LATEST UPDATES</div>
+      <h2 class="section-title">Announcements</h2>
+      <p class="section-desc">Stay up to date with all Global Bank news and updates.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:800px;margin:0 auto;" id="homeAnnouncements">
+      <div style="text-align:center;color:var(--text3);padding:40px;">No announcements yet.</div>
+    </div>
+  </div>
+
+  <!-- PAY SCHEDULE -->
+  <div style="background:rgba(7,13,31,0.6);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 24px;">
+    <div class="section-header">
+      <div class="section-tag">COMPENSATION</div>
+      <h2 class="section-title">Pay Schedule</h2>
+      <p class="section-desc">Global Bank pays all employees in Habbo credits and coins based on their rank and activity.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;max-width:1000px;margin:0 auto;">
+      <div class="pay-card">
+        <div class="pay-label">RECRUIT</div>
+        <div class="pay-amount">5c</div>
+        <div class="pay-period">per session</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-label">ASSOCIATE</div>
+        <div class="pay-amount">10c</div>
+        <div class="pay-period">per session</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-label">SENIOR</div>
+        <div class="pay-amount">15c</div>
+        <div class="pay-period">per session</div>
+      </div>
+      <div class="pay-card">
+        <div class="pay-label">MANAGER</div>
+        <div class="pay-amount">25c</div>
+        <div class="pay-period">per session</div>
+      </div>
+      <div class="pay-card" style="border-color:var(--gold);">
+        <div class="pay-label">DIRECTOR</div>
+        <div class="pay-amount">50c</div>
+        <div class="pay-period">per session</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAFF SPOTLIGHT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">FEATURED</div>
+      <h2 class="section-title">Staff Spotlight</h2>
+    </div>
+    <div class="grid-2" id="spotlightGrid">
+      <div class="spotlight-card" style="justify-content:center;opacity:0.5;">
+        <div style="text-align:center;color:var(--text3);">
+          <div style="font-size:2rem;margin-bottom:8px;">🏆</div>
+          <div style="font-family:var(--font-head);font-size:0.85rem;">Employee of the Month</div>
+          <div style="font-size:0.8rem;margin-top:4px;">Not yet assigned</div>
+        </div>
+      </div>
+      <div class="spotlight-card" style="justify-content:center;opacity:0.5;">
+        <div style="text-align:center;color:var(--text3);">
+          <div style="font-size:2rem;margin-bottom:8px;">📚</div>
+          <div style="font-family:var(--font-head);font-size:0.85rem;">Top Trainer</div>
+          <div style="font-size:0.8rem;margin-top:4px;">Not yet assigned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCORD + HABBO ROOM -->
+  <div class="section">
+    <div class="grid-2">
+      <div class="discord-widget">
+        <div class="discord-icon">💬</div>
+        <div class="discord-name">Global Bank Discord</div>
+        <div class="discord-desc">Join our official Discord server for announcements, support, and community.</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <span class="badge badge-green">🟢 142 Online</span>
+          <span class="badge badge-blue">👥 847 Members</span>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-outline" style="background:rgba(88,101,242,0.1);border-color:rgba(88,101,242,0.4);color:#7289da;" onclick="alert('Join us at discord.gg/globalbank!')">Join Discord</button>
+        </div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;margin-bottom:12px;">🏨</div>
+        <div class="card-title">Habbo Hotel Room</div>
+        <p class="card-text" style="margin-bottom:16px;">Visit our main HQ room on Habbo Hotel. Meet the team, attend training sessions, and participate in events.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;">
+          <span class="badge badge-green">🟢 Room Active</span>
+          <span class="badge badge-gold">⭐ Featured Room</span>
+        </div>
+        <button class="btn btn-gold" onclick="alert('Visit us in Habbo! Search room: Global Bank HQ')">Visit Room</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== PORTAL PAGE ==================== -->
+<div class="page" id="page-portal">
+  <!-- AUTH FORMS -->
+  <div id="authSection">
+    <div class="portal-container">
+      <div class="portal-card">
+        <div class="portal-logo">
+          <div class="icon"><img src="PNG/WhatsApp Image 2026-05-08 at 5.16.09 PM.jpeg" alt="Global Bank Logo"/></div>
+          <div class="portal-title">Employee Portal</div>
+          <div class="portal-sub">Access your Global Bank dashboard</div>
+        </div>
+        <div class="portal-tabs">
+          <div class="portal-tab active" onclick="switchPortalTab('login',this)">Login</div>
+          <div class="portal-tab" onclick="switchPortalTab('register',this)">Register</div>
+        </div>
+        <div id="alert-box" class="alert"></div>
+
+        <!-- LOGIN -->
+        <div id="loginForm">
+          <div class="form-group">
+            <label class="form-label">HABBO USERNAME</label>
+            <input type="text" class="form-input" id="loginUser" placeholder="Enter your Habbo username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">PASSWORD</label>
+            <input type="password" class="form-input" id="loginPass" placeholder="Enter your password" />
+          </div>
+          <button class="btn btn-gold w-full" style="justify-content:center;" onclick="handleLogin()">🔑 Sign In</button>
+          <div class="portal-divider">or</div>
+          <div style="text-align:center;">
+            <a href="#" style="color:var(--blue2);font-size:0.85rem;" onclick="showForgot()">Forgot password?</a>
+          </div>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">HABBO USERNAME</label>
+            <input type="text" class="form-input" id="regUser" placeholder="Your exact Habbo username" />
+            <div class="form-hint">Must match your Habbo Hotel username exactly.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">EMAIL ADDRESS</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">PASSWORD</label>
+            <input type="password" class="form-input" id="regPass" placeholder="Create a strong password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">CONFIRM PASSWORD</label>
+            <input type="password" class="form-input" id="regPass2" placeholder="Confirm your password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">MOTTO VERIFICATION</label>
+            <div style="background:rgba(212,168,67,0.06);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:8px;">
+              <div style="font-size:0.8rem;color:var(--text2);margin-bottom:8px;">Set your Habbo motto to verify your account:</div>
+              <div style="font-family:var(--font-mono);font-size:0.85rem;color:var(--gold);background:rgba(0,0,0,0.3);padding:8px;border-radius:6px;word-break:break-all;" id="mottoCode">GB-VERIFY-XXXXXX</div>
+            </div>
+            <input type="text" class="form-input" id="regMotto" placeholder="Enter the verification code above" />
+            <div class="form-hint">Set your Habbo motto to the code above, then enter it here to verify.</div>
+          </div>
+          <button class="btn btn-gold w-full" style="justify-content:center;" onclick="handleRegister()">📝 Create Account</button>
+        </div>
+
+        <!-- FORGOT -->
+        <div id="forgotForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">HABBO USERNAME</label>
+            <input type="text" class="form-input" id="forgotUser" placeholder="Enter your Habbo username" />
+          </div>
+          <button class="btn btn-outline w-full" style="justify-content:center;" onclick="handleForgot()">📧 Send Reset Link</button>
+          <div style="text-align:center;margin-top:16px;">
+            <a href="#" style="color:var(--text2);font-size:0.85rem;" onclick="switchPortalTab('login',null)">← Back to Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (shown after login) -->
+  <div class="dashboard" id="dashSection" style="padding-top:90px;">
+    <div class="dash-header">
+      <div>
+        <div class="dash-welcome">Welcome back, <span id="dashUsername">Employee</span></div>
+        <div style="color:var(--text2);font-size:0.9rem;margin-top:4px;" id="dashRank">Rank: Associate</div>
+      </div>
+      <div class="flex-gap">
+        <span class="online-badge"><span class="dot"></span> Online</span>
+        <button class="btn btn-ghost btn-sm" onclick="showSection('profile')">My Profile</button>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- SIDEBAR -->
+      <div class="dash-sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar" id="dashAvatar">👤</div>
+          <div class="profile-name" id="dashName">Employee</div>
+          <div class="profile-rank" id="dashRankBadge">ASSOCIATE</div>
+          <div class="profile-motto" id="dashMotto">"Working hard for Global Bank"</div>
+          <span class="online-badge"><span class="dot"></span> Online</span>
+        </div>
+        <div class="sidebar-menu">
+          <div class="sidebar-item active" onclick="showDashSection('overview',this)"><span class="icon">📊</span> Overview</div>
+          <div class="sidebar-item" onclick="showDashSection('profile',this)"><span class="icon">👤</span> My Profile</div>
+          <div class="sidebar-item" onclick="showDashSection('promotions',this)"><span class="icon">🏆</span> Promotions</div>
+          <div class="sidebar-item" onclick="showDashSection('training',this)"><span class="icon">📚</span> My Training</div>
+          <div class="sidebar-item" onclick="showDashSection('activity',this)"><span class="icon">📋</span> Activity Log</div>
+          <div class="sidebar-item" onclick="showDashSection('settings',this)"><span class="icon">⚙</span> Settings</div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dash-main">
+        <!-- OVERVIEW -->
+        <div id="ds-overview">
+          <div class="dash-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-val">47</div>
+              <div class="mini-stat-label">SESSIONS</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val" style="color:var(--green);">312</div>
+              <div class="mini-stat-label">POINTS</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val" style="color:var(--blue2);">8</div>
+              <div class="mini-stat-label">TRAININGS</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val" style="color:var(--red);">2</div>
+              <div class="mini-stat-label">TASKS DUE</div>
+            </div>
+          </div>
+
+          <!-- PROMOTION STATUS -->
+          <div class="card mt-16" id="promoStatusCard">
+            <div class="flex-between mb-24">
+              <div class="card-title">🏆 Promotion Status</div>
+              <span class="badge badge-gold" id="promoStatusBadge">—</span>
+            </div>
+            <p class="card-text" style="margin-bottom:16px;">Next rank: <strong style="color:var(--gold);" id="promoNextRank">—</strong></p>
+            <button class="btn btn-gold btn-sm" id="promoApplyBtn" onclick="applyPromotion()" style="display:none;">Apply for Promotion</button>
+            <p id="promoAppliedMsg" style="display:none;color:var(--text2);font-size:0.85rem;">⏳ Promotion request pending admin approval.</p>
+          </div>
+
+          <!-- ACTIVITY -->
+          <div class="activity-log">
+            <h4 style="font-family:var(--font-head);font-size:0.9rem;margin-bottom:16px;color:var(--gold);">📋 Recent Activity</h4>
+            <div id="activityLogList">
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--green);box-shadow:0 0 6px var(--green);"></div>
+              <div class="activity-text">Completed training session with Head_Trainer</div>
+              <div class="activity-time">2h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--gold);"></div>
+              <div class="activity-text">Attended weekly staff meeting</div>
+              <div class="activity-time">1d ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--blue2);"></div>
+              <div class="activity-text">Welcomed 3 new recruits to Global Bank</div>
+              <div class="activity-time">2d ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--green);box-shadow:0 0 6px var(--green);"></div>
+              <div class="activity-text">Task completed: "Help 2 recruits in room"</div>
+              <div class="activity-time">3d ago</div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div id="ds-profile" style="display:none;">
+          <div class="card">
+            <div class="card-title">👤 My Profile</div>
+            <!-- Avatar upload -->
+            <div style="display:flex;gap:20px;align-items:center;margin:20px 0;flex-wrap:wrap;">
+              <div style="position:relative;flex-shrink:0;">
+                <div id="profileAvatarBig" style="width:90px;height:90px;border-radius:50%;border:3px solid var(--gold);
+                  display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--bg3);
+                  box-shadow:0 0 20px rgba(212,168,67,0.3);overflow:hidden;"></div>
+                <label for="avatarUpload" style="position:absolute;bottom:0;right:0;background:var(--gold);color:#000;
+                  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+                  cursor:pointer;font-size:0.75rem;" title="Change picture">📷</label>
+                <input type="file" id="avatarUpload" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)"/>
+              </div>
+              <div>
+                <h3 style="font-family:var(--font-head);font-size:1.1rem;" id="profileName"></h3>
+                <p style="color:var(--gold);font-family:var(--font-mono);font-size:0.8rem;margin:4px 0;" id="profileRankLabel"></p>
+                <p style="color:var(--text2);font-size:0.85rem;" id="profileJoined"></p>
+                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                  <span class="badge badge-green">Active</span>
+                  <span class="badge badge-blue">Verified</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-grid" style="margin-bottom:20px;">
+              <div class="info-item"><label>RANK</label><span class="val text-gold" id="profileRankVal"></span></div>
+              <div class="info-item"><label>DIVISION</label><span class="val" id="profileDivVal"></span></div>
+              <div class="info-item"><label>SESSIONS</label><span class="val text-blue" id="profileSessions"></span></div>
+              <div class="info-item"><label>POINTS</label><span class="val text-green" id="profilePoints"></span></div>
+            </div>
+            <!-- Editable fields -->
+            <div class="form-group">
+              <label class="form-label">DISPLAY NAME</label>
+              <input type="text" class="form-input" id="editDisplayName" placeholder="Your display name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">MOTTO</label>
+              <input type="text" class="form-input" id="editMotto" placeholder="Your motto" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">BIO</label>
+              <textarea class="form-input" id="editBio" rows="3" placeholder="Write a short bio..."></textarea>
+            </div>
+            <div style="border-top:1px solid var(--border);margin:20px 0;padding-top:20px;">
+              <div class="card-title" style="margin-bottom:16px;">🔒 Change Password</div>
+              <div class="form-group">
+                <label class="form-label">CURRENT PASSWORD</label>
+                <input type="password" class="form-input" id="editPassCurrent" placeholder="Enter current password" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">NEW PASSWORD</label>
+                <input type="password" class="form-input" id="editPassNew" placeholder="Enter new password" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CONFIRM NEW PASSWORD</label>
+                <input type="password" class="form-input" id="editPassConfirm" placeholder="Confirm new password" />
+              </div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="saveProfile()">💾 Save All Changes</button>
+          </div>
+        </div>
+
+        <!-- PROMOTIONS SECTION -->
+        <div id="ds-promotions" style="display:none;">
+          <div class="card">
+            <div class="card-title mb-24">🏆 Promotion History</div>
+            <div style="background:rgba(212,168,67,0.06);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px;">
+              <div style="font-size:0.8rem;color:var(--text3);font-family:var(--font-mono);margin-bottom:4px;">NEXT RANK</div>
+              <div style="font-family:var(--font-head);font-size:1rem;color:var(--gold);" id="promoNextRankDetail">—</div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>DATE</th><th>FROM</th><th>TO</th><th>BY</th></tr></thead>
+                <tbody id="promotionHistory">
+                  <tr><td colspan="4" style="text-align:center;color:var(--text3);padding:16px;">No promotions yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRAINING SECTION -->
+        <div id="ds-training" style="display:none;">
+          <div class="card">
+            <div class="card-title mb-24">📚 My Training Records</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>DATE</th><th>TRAINER</th><th>TYPE</th><th>RESULT</th><th>NOTES</th></tr></thead>
+                <tbody id="myTrainingRecords">
+                  <tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px;">No training records yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY SECTION -->
+        <div id="ds-activity" style="display:none;">
+          <div class="activity-log">
+            <div class="card-title mb-24">📋 Full Activity Log</div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--green);"></div><div class="activity-text">Training session completed</div><div class="activity-time">Today</div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--gold);"></div><div class="activity-text">Staff meeting attended</div><div class="activity-time">Yesterday</div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--blue2);"></div><div class="activity-text">Welcomed 3 new recruits</div><div class="activity-time">2d ago</div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--green);"></div><div class="activity-text">Task completed</div><div class="activity-time">3d ago</div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--text3);"></div><div class="activity-text">Logged in to portal</div><div class="activity-time">4d ago</div></div>
+            <div class="activity-item"><div class="activity-dot" style="background:var(--gold);"></div><div class="activity-text">Room moderation shift completed (35 min)</div><div class="activity-time">5d ago</div></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="ds-settings" style="display:none;">
+          <div class="card">
+            <div class="card-title mb-24">⚙ Account Settings</div>
+            <div class="form-group">
+              <label class="form-label">CHANGE PASSWORD</label>
+              <input type="password" class="form-input" placeholder="New password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">NOTIFICATION PREFERENCES</label>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.9rem;">
+                  <input type="checkbox" checked style="accent-color:var(--gold);" /> Promotion notifications
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.9rem;">
+                  <input type="checkbox" checked style="accent-color:var(--gold);" /> Training reminders
+                </label>
+                <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:0.9rem;">
+                  <input type="checkbox" style="accent-color:var(--gold);" /> Event announcements
+                </label>
+              </div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="showAlert('Settings saved!','success')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DIVISIONS PAGE ==================== -->
+<div class="page" id="page-divisions">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">DEPARTMENTS</div>
+      <h2 class="section-title">Our Divisions</h2>
+      <p class="section-desc">Global Bank is organized into specialized divisions, each with its own leadership and responsibilities.</p>
+    </div>
+    <div class="grid-3">
+      <div class="div-card" onclick="openDivModal('ia')">
+        <div class="div-icon">🛡️</div>
+        <div class="div-name">Internal Affairs</div>
+        <div class="div-desc">Responsible for monitoring staff conduct, investigating reports, and ensuring the integrity of Global Bank operations.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('ea')">
+        <div class="div-icon">🌐</div>
+        <div class="div-name">External Affairs</div>
+        <div class="div-desc">Manages relationships with other Habbo agencies, alliances, treaties, and diplomatic communications.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('finance')">
+        <div class="div-icon">💰</div>
+        <div class="div-name">Financial Department</div>
+        <div class="div-desc">Handles all credit transactions, pay schedules, budgeting, and financial reporting for the agency.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('security')">
+        <div class="div-icon">🔒</div>
+        <div class="div-name">Security Team</div>
+        <div class="div-desc">Enforces room rules, handles blacklists, performs security checks, and protects the agency from infiltrators.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('training')">
+        <div class="div-icon">📚</div>
+        <div class="div-name">Training Department</div>
+        <div class="div-desc">Responsible for onboarding new recruits, conducting training sessions, and developing employee skills.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('media')">
+        <div class="div-icon">🎨</div>
+        <div class="div-name">Media Team</div>
+        <div class="div-desc">Creates graphics, manages social media, produces announcements, and builds the Global Bank brand.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+      <div class="div-card" onclick="openDivModal('events')">
+        <div class="div-icon">🎉</div>
+        <div class="div-name">Events Team</div>
+        <div class="div-desc">Plans and hosts in-room events, games, competitions, and keeps the community active and engaged.</div>
+        <div class="div-meta">
+          <span class="div-tag">Director: TBA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVISION MODAL -->
+<div class="modal" id="divModal">
+  <div class="modal-box" style="max-width:700px;">
+    <div class="modal-header">
+      <div class="modal-title" id="divModalTitle">Division Name</div>
+      <button class="modal-close" onclick="closeDivModal()">✕</button>
+    </div>
+    <div id="divModalContent"></div>
+  </div>
+</div>
+
+<!-- ==================== STAFF PAGE ==================== -->
+<div class="page" id="page-staff">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">TEAM</div>
+      <h2 class="section-title">Our Staff</h2>
+      <p class="section-desc">Meet the dedicated team behind Global Bank.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:32px;">
+      <button class="btn btn-gold btn-sm" onclick="filterStaff('all')">All Staff</button>
+      <button class="btn btn-ghost btn-sm" onclick="filterStaff('leadership')">Leadership</button>
+      <button class="btn btn-ghost btn-sm" onclick="filterStaff('director')">Directors</button>
+      <button class="btn btn-ghost btn-sm" onclick="filterStaff('staff')">Staff</button>
+    </div>
+    <div class="staff-grid" id="staffGrid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RANKS PAGE ==================== -->
+<div class="page" id="page-ranks">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">HIERARCHY</div>
+      <h2 class="section-title">Rank Structure</h2>
+      <p class="section-desc">Global Bank has a clear progression path from Recruit to Executive Director.</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <div class="table-wrap">
+        <table class="rank-table">
+          <thead>
+            <tr><th>RANK</th><th>LEVEL</th><th>SESSIONS REQ.</th><th>POINTS REQ.</th><th>PAY</th><th>PERKS</th></tr>
+          </thead>
+          <tbody id="rankTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="separator"></div>
+    <!-- LEADERBOARD -->
+    <div class="section-header">
+      <div class="section-tag">TOP PERFORMERS</div>
+      <h2 class="section-title">Leaderboard</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:700px;margin:0 auto;" id="leaderboard">
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TRAINING PAGE ==================== -->
+<div class="page" id="page-training">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">EDUCATION</div>
+      <h2 class="section-title">Training System</h2>
+      <p class="section-desc">All Global Bank employees must complete required training sessions.</p>
+    </div>
+    <div class="grid-2">
+      <div class="training-card">
+        <h3 style="font-family:var(--font-head);font-size:1rem;color:var(--gold);margin-bottom:16px;">📋 Log New Training</h3>
+        <div class="form-group">
+          <label class="form-label">TRAINEE USERNAME</label>
+          <input type="text" class="form-input" id="traineeInput" placeholder="Habbo username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">TRAINING TYPE</label>
+          <select class="form-input" id="trainingType">
+            <option>Basic Induction</option>
+            <option>Security Training</option>
+            <option>Advanced Protocol</option>
+            <option>Leadership Training</option>
+            <option>Division Training</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">RESULT</label>
+          <select class="form-input" id="trainingResult">
+            <option value="pass">PASS</option>
+            <option value="fail">FAIL</option>
+            <option value="pending">PENDING</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">COMMENTS</label>
+          <textarea class="form-input" id="trainingComments" rows="3" placeholder="Training notes..."></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="logTraining()">Submit Training Log</button>
+      </div>
+      <div class="training-card">
+        <h3 style="font-family:var(--font-head);font-size:1rem;color:var(--gold);margin-bottom:16px;">📊 Training Statistics</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+          <div class="mini-stat"><div class="mini-stat-val" id="statTotalTrainings">0</div><div class="mini-stat-label">TOTAL TRAININGS</div></div>
+          <div class="mini-stat"><div class="mini-stat-val text-green" id="statPassRate">—</div><div class="mini-stat-label">PASS RATE</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" id="statTrainers">0</div><div class="mini-stat-label">TRAINERS</div></div>
+          <div class="mini-stat"><div class="mini-stat-val text-blue" id="statThisWeek">0</div><div class="mini-stat-label">THIS WEEK</div></div>
+        </div>
+        <h4 style="font-family:var(--font-head);font-size:0.85rem;color:var(--text2);margin-bottom:12px;">RECENT SESSIONS</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>TRAINEE</th><th>TYPE</th><th>RESULT</th></tr></thead>
+            <tbody id="trainingLog">
+              <tr><td colspan="3" style="text-align:center;color:var(--text3);padding:16px;">No training sessions logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECURITY PAGE ==================== -->
+<div class="page" id="page-security">
+  <div class="security-search">
+    <div class="section-header">
+      <div class="section-tag">VERIFICATION</div>
+      <h2 class="section-title">Security Search</h2>
+      <p class="section-desc">Verify employee status, check blacklists, and lookup authorization.</p>
+    </div>
+    <div class="search-box">
+      <input type="text" class="search-input" id="secSearchInput" placeholder="Enter Habbo username to search..." />
+      <button class="btn btn-gold" onclick="runSecSearch()">🔍 Search</button>
+    </div>
+    <div id="secResult" style="display:none;">
+      <!-- Populated by JS -->
+    </div>
+    <div class="separator"></div>
+    <h3 style="font-family:var(--font-head);font-size:1rem;margin-bottom:20px;color:var(--text2);">⚫ Blacklist Records</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>USERNAME</th><th>REASON</th><th>BANNED BY</th><th>DATE</th><th>STATUS</th></tr></thead>
+        <tbody id="publicBanList">
+          <tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px;">No banned users.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EVENTS PAGE ==================== -->
+<div class="page" id="page-events">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">UPCOMING</div>
+      <h2 class="section-title">Event Calendar</h2>
+      <p class="section-desc">Stay updated on all Global Bank events and sessions.</p>
+    </div>
+    <!-- Mini Calendar -->
+    <div style="background:var(--glass);border:1px solid var(--border);border-radius:var(--radius2);padding:24px;backdrop-filter:blur(12px);margin-bottom:40px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <button class="btn btn-ghost btn-sm">◀</button>
+        <h3 style="font-family:var(--font-head);font-size:1rem;" id="calMonthLabel">May 2025</h3>
+        <button class="btn btn-ghost btn-sm">▶</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+
+    <!-- Events List -->
+    <div class="section-header" style="margin-top:0;">
+      <div class="section-tag">SCHEDULE</div>
+      <h2 class="section-title">Upcoming Events</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:800px;margin:0 auto;">
+      <div class="announce-card">
+        <div class="announce-icon" style="background:rgba(212,168,67,0.1);">📚</div>
+        <div class="announce-info">
+          <div class="tag" style="color:var(--gold);">TRAINING</div>
+          <h4>Weekly Training Session</h4>
+          <p>Mandatory training for all Trainees and Associates. Meet at Global Bank HQ room.</p>
+          <div class="announce-meta">Saturday, 10 May 2025 • 3:00 PM GMT • Global Bank HQ</div>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-icon" style="background:rgba(0,191,255,0.1);">🎉</div>
+        <div class="announce-info">
+          <div class="tag" style="color:var(--blue2);">EVENT</div>
+          <h4>Global Bank Anniversary Celebration</h4>
+          <p>Join us to celebrate 1 year of Global Bank! Special promotions, giveaways, and games. All staff welcome.</p>
+          <div class="announce-meta">Sunday, 11 May 2025 • 2:00 PM GMT • Main Hall</div>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-icon" style="background:rgba(0,255,157,0.1);">👥</div>
+        <div class="announce-info">
+          <div class="tag" style="color:var(--green);">MEETING</div>
+          <h4>Monthly Staff Meeting</h4>
+          <p>Monthly all-hands meeting for all staff. Updates from leadership, Q&A session, and performance reviews.</p>
+          <div class="announce-meta">Monday, 12 May 2025 • 7:00 PM GMT • Conference Room</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div class="page" id="page-admin">
+  <div class="admin-panel" style="padding-top:90px;">
+    <div class="section-header" style="text-align:left;margin-bottom:0;">
+      <div class="section-tag">ADMINISTRATION</div>
+      <h2 class="section-title">Admin Panel</h2>
+    </div>
+    <div class="admin-tabs" style="margin-top:24px;">
+      <div class="admin-tab active" onclick="switchAdmin('overview',this)">📊 Overview</div>
+      <div class="admin-tab" onclick="switchAdmin('users',this)">👥 Users</div>
+      <div class="admin-tab" onclick="switchAdmin('announcements',this)">📢 Announcements</div>
+      <div class="admin-tab" onclick="switchAdmin('promotions',this)">🏆 Promotions</div>
+      <div class="admin-tab" onclick="switchAdmin('bans',this)">🚫 Bans</div>
+      <div class="admin-tab" onclick="switchAdmin('logs',this)">📋 Logs</div>
+      <div class="admin-tab" onclick="switchAdmin('export',this)">📥 Export Data</div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="admin-content active" id="admin-overview">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px;">
+        <div class="mini-stat shimmer"><div class="mini-stat-val">284</div><div class="mini-stat-label">TOTAL MEMBERS</div></div>
+        <div class="mini-stat shimmer"><div class="mini-stat-val text-green">47</div><div class="mini-stat-label">ONLINE NOW</div></div>
+        <div class="mini-stat shimmer"><div class="mini-stat-val text-gold">12</div><div class="mini-stat-label">PENDING APPS</div></div>
+        <div class="mini-stat shimmer"><div class="mini-stat-val text-blue">5</div><div class="mini-stat-label">PROMO REQUESTS</div></div>
+        <div class="mini-stat shimmer"><div class="mini-stat-val text-red">3</div><div class="mini-stat-label">BAN REQUESTS</div></div>
+      </div>
+      <div class="activity-log">
+        <h4 style="font-family:var(--font-head);font-size:0.9rem;margin-bottom:16px;color:var(--gold);">🔍 Recent Admin Actions</h4>
+        <div id="adminActionLog">
+          <div style="color:var(--text3);font-size:0.85rem;padding:8px 0;">No actions yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="admin-content" id="admin-users">
+      <div class="flex-between mb-24">
+        <input type="text" class="form-input" placeholder="Search users..." style="max-width:300px;" />
+        <div style="display:flex;gap:8px;">
+          <select class="form-input" style="width:auto;padding:8px 12px;">
+            <option>All Ranks</option><option>Recruit</option><option>Associate</option><option>Manager</option><option>Director</option>
+          </select>
+          <button class="btn btn-gold btn-sm">Add User</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>USERNAME</th><th>RANK</th><th>DIVISION</th><th>JOINED</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+          <tbody id="adminUsersTable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <!-- ANNOUNCEMENTS -->
+    <div class="admin-content" id="admin-announcements">
+      <div class="card mb-24">
+        <div class="card-title mb-24">✏️ Post New Announcement</div>
+        <div class="form-group">
+          <label class="form-label">TITLE</label>
+          <input type="text" class="form-input" id="announceTitle" placeholder="Announcement title" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">CATEGORY</label>
+          <select class="form-input" id="announceCategory">
+            <option value="important">Important</option>
+            <option value="promotion">Promotion</option>
+            <option value="event">Event</option>
+            <option value="update">Update</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CONTENT</label>
+          <textarea class="form-input" id="announceContent" rows="4" placeholder="Write your announcement..."></textarea>
+        </div>
+        <button class="btn btn-gold" onclick="postAnnouncement()">📢 Post Announcement</button>
+      </div>
+      <div class="card">
+        <div class="card-title mb-24">📋 Posted Announcements</div>
+        <div id="adminAnnounceList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- PROMOTIONS -->
+    <div class="admin-content" id="admin-promotions">
+      <div class="card mb-24">
+        <div class="card-title mb-24">🏆 Pending Promotion Requests</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>EMPLOYEE</th><th>CURRENT RANK</th><th>REQUESTED</th><th>ACTIONS</th></tr></thead>
+            <tbody id="promoRequestsTable">
+              <tr><td colspan="4" style="text-align:center;color:var(--text3);padding:16px;">No pending requests.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-24">⬇ Demote a User</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+          <div class="form-group" style="margin-bottom:0;flex:1;min-width:180px;">
+            <label class="form-label">USERNAME</label>
+            <input type="text" class="form-input" id="demoteUsername" placeholder="Enter username" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;flex:1;min-width:180px;">
+            <label class="form-label">NEW RANK</label>
+            <select class="form-input" id="demoteRank">
+              <option value="Trainee">Trainee</option>
+              <option value="Associate">Associate</option>
+              <option value="Senior Associate">Senior Associate</option>
+              <option value="Junior Manager">Junior Manager</option>
+              <option value="Manager">Manager</option>
+              <option value="Senior Manager">Senior Manager</option>
+              <option value="Director">Director</option>
+            </select>
+          </div>
+          <button class="btn btn-danger" onclick="demoteUser()">⬇ Demote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANS -->
+    <div class="admin-content" id="admin-bans">
+      <div class="card mb-24">
+        <div class="card-title mb-24">🚫 Issue Ban</div>
+        <div class="grid-2" style="gap:16px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">USERNAME</label>
+            <input type="text" class="form-input" placeholder="Habbo username" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">REASON</label>
+            <input type="text" class="form-input" placeholder="Reason for ban" />
+          </div>
+        </div>
+        <button class="btn btn-danger" style="margin-top:16px;" onclick="showAlert('Ban issued.','error')">🚫 Issue Ban</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>USERNAME</th><th>REASON</th><th>BANNED BY</th><th>DATE</th><th>ACTIONS</th></tr></thead>
+          <tbody id="adminBanTable">
+            <tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px;">No banned users.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LOGS -->
+    <div class="admin-content" id="admin-logs">
+      <div class="activity-log">
+        <div class="card-title mb-24">📋 System Logs</div>
+        <div id="sysLogs">
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPORT DATA -->
+    <div class="admin-content" id="admin-export">
+      <div class="card mb-24">
+        <div class="card-title mb-24">📥 Export Data to Excel / CSV</div>
+        <p class="card-text" style="margin-bottom:24px;">Download any dataset as a CSV file — opens directly in Microsoft Excel or Google Sheets. All data reflects the current live state.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+
+          <div style="background:rgba(212,168,67,0.06);border:1px solid var(--border);border-radius:var(--radius);padding:20px;">
+            <div style="font-size:1.5rem;margin-bottom:8px;">👥</div>
+            <div style="font-family:var(--font-head);font-size:0.9rem;color:var(--gold);margin-bottom:6px;">Users Database</div>
+            <p style="color:var(--text2);font-size:0.82rem;margin-bottom:16px;">All registered accounts — username, rank, division, points, sessions, join date, status.</p>
+            <button class="btn btn-gold btn-sm" onclick="exportCSV('users')">⬇ Download users.csv</button>
+          </div>
+
+          <div style="background:rgba(0,191,255,0.06);border:1px solid rgba(0,191,255,0.2);border-radius:var(--radius);padding:20px;">
+            <div style="font-size:1.5rem;margin-bottom:8px;">📚</div>
+            <div style="font-family:var(--font-head);font-size:0.9rem;color:var(--blue2);margin-bottom:6px;">Training Log</div>
+            <p style="color:var(--text2);font-size:0.82rem;margin-bottom:16px;">All training sessions — trainee, trainer, type, result, date.</p>
+            <button class="btn btn-outline btn-sm" onclick="exportCSV('training')">⬇ Download training_log.csv</button>
+          </div>
+
+          <div style="background:rgba(0,255,157,0.06);border:1px solid rgba(0,255,157,0.2);border-radius:var(--radius);padding:20px;">
+            <div style="font-size:1.5rem;margin-bottom:8px;">🔒</div>
+            <div style="font-family:var(--font-head);font-size:0.9rem;color:var(--green);margin-bottom:6px;">Security Database</div>
+            <p style="color:var(--text2);font-size:0.82rem;margin-bottom:16px;">Security clearance records — username, status, rank, division, notes.</p>
+            <button class="btn btn-green btn-sm" onclick="exportCSV('security')">⬇ Download security_db.csv</button>
+          </div>
+
+          <div style="background:rgba(255,64,96,0.06);border:1px solid rgba(255,64,96,0.2);border-radius:var(--radius);padding:20px;">
+            <div style="font-size:1.5rem;margin-bottom:8px;">📋</div>
+            <div style="font-family:var(--font-head);font-size:0.9rem;color:var(--red);margin-bottom:6px;">Activity Log</div>
+            <p style="color:var(--text2);font-size:0.82rem;margin-bottom:16px;">Full system activity history — all logins, registrations, bans, promotions.</p>
+            <button class="btn btn-danger btn-sm" onclick="exportCSV('activity')">⬇ Download activity_log.csv</button>
+          </div>
+
+        </div>
+        <div style="margin-top:24px;padding:16px;background:rgba(212,168,67,0.06);border:1px solid var(--border);border-radius:var(--radius);">
+          <div style="font-family:var(--font-head);font-size:0.85rem;color:var(--gold);margin-bottom:8px;">⬇ Export Everything</div>
+          <p style="color:var(--text2);font-size:0.82rem;margin-bottom:12px;">Download all 4 datasets at once as separate CSV files.</p>
+          <button class="btn btn-gold" onclick="exportAll()">📦 Export All Data</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;border-radius:8px;overflow:hidden;"><img src="PNG/WhatsApp Image 2026-05-08 at 5.16.09 PM.jpeg" alt="Global Bank Logo" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+        <span class="logo-text" style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;background:linear-gradient(90deg,var(--gold2),var(--blue2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">GLOBAL BANK</span>
+      </div>
+      <p>Habbo's premier financial agency. Professional, structured, and community-driven since 2024.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><button class="footer-link-btn" onclick="showPage('home')">Home</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('portal')">Portal</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('divisions')">Divisions</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('staff')">Staff</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('ranks')">Ranks</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Systems</h4>
+      <ul class="footer-links">
+        <li><button class="footer-link-btn" onclick="showPage('training')">Training</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('security')">Security</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('events')">Events</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('portal')">Employee Login</button></li>
+        <li><button class="footer-link-btn" onclick="showPage('admin')">Admin Panel</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul class="footer-links">
+        <li><a href="#">Discord Server</a></li>
+        <li><a href="#">Habbo Room</a></li>
+        <li><a href="#">Apply Now</a></li>
+        <li><a href="#">Rules & Guidelines</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Global Bank — Habbo Agency. All rights reserved.</p>
+    <p>Built with ❤️ for the Habbo community</p>
+  </div>
+</footer>
+
+<!-- GLOBAL ALERT TOAST -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:3000;display:none;
+  padding:14px 20px;border-radius:var(--radius);backdrop-filter:blur(12px);min-width:240px;
+  font-size:0.9rem;font-weight:600;transition:all 0.3s;border:1px solid;"></div>
+
+<script>
+// ============ STATE ============
+let currentUser = null;
+let isAdmin = false;
+
+// ============ PERSISTENT STORAGE ============
+function getDB() {
+  try { return JSON.parse(localStorage.getItem('gb_users') || '{}'); } catch(e) { return {}; }
+}
+function saveDB(db) {
+  localStorage.setItem('gb_users', JSON.stringify(db));
+}
+function getSecDB() {
+  try { return JSON.parse(localStorage.getItem('gb_secdb') || '{}'); } catch(e) { return {}; }
+}
+function saveSecDB(db) {
+  localStorage.setItem('gb_secdb', JSON.stringify(db));
+}
+function getTrainingLog() {
+  try { return JSON.parse(localStorage.getItem('gb_training') || '[]'); } catch(e) { return []; }
+}
+function saveTrainingLog(log) {
+  localStorage.setItem('gb_training', JSON.stringify(log));
+}
+function getActivityLog() {
+  try { return JSON.parse(localStorage.getItem('gb_activity') || '[]'); } catch(e) { return []; }
+}
+function saveActivityLog(log) {
+  localStorage.setItem('gb_activity', JSON.stringify(log));
+}
+
+// Seed default accounts if not present
+(function seedDefaults() {
+  const db = getDB();
+  // Remove old dummy 'employee' account if it still exists from previous version
+  if (db['employee'] && !db['employee']._real) {
+    delete db['employee'];
+  }
+  if (!db['admin']) {
+    db['admin'] = {pass:'admin123', name:'admin', rank:'Executive Director', rankLabel:'EXEC. DIRECTOR',
+      motto:'Leading Global Bank', admin:true, email:'admin@globalbank.com',
+      division:'Leadership', joined: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),
+      sessions:0, points:0, trainings:0, status:'active', _real:true};
+  }
+  saveDB(db);
+
+  // Reset sec DB to only real accounts
+  const sec = getSecDB();
+  // Remove old dummy entries
+  ['employee','xtrouble99','xscammer01','xhabboking'].forEach(k => { if (sec[k] && !sec[k]._real) delete sec[k]; });
+  if (!sec['admin']) {
+    sec['admin'] = {status:'authorized', rank:'Executive Director', division:'Leadership',
+      joined:'1 Jan 2025', notes:'Agency founder', _real:true};
+  }
+  saveSecDB(sec);
+})();
+
+const RANKS = [
+  {name:'Trainee',level:1,sessions:0,points:0,pay:'5c',color:'#888',perks:'Room access'},
+  {name:'Associate',level:2,sessions:20,points:100,pay:'10c',color:'#60b8ff',perks:'Portal access'},
+  {name:'Senior Associate',level:3,sessions:40,points:300,pay:'15c',color:'#80cfff',perks:'Division application'},
+  {name:'Junior Manager',level:4,sessions:80,points:600,pay:'20c',color:'#40e0d0',perks:'Moderation tools'},
+  {name:'Manager',level:5,sessions:150,points:1000,pay:'25c',color:'#ffd700',perks:'Trainer access'},
+  {name:'Senior Manager',level:6,sessions:250,points:1800,pay:'35c',color:'#f0a030',perks:'Division leadership'},
+  {name:'Director',level:7,sessions:400,points:3000,pay:'50c',color:'#ff8c00',perks:'Admin panel access'},
+  {name:'Executive Director',level:8,sessions:600,points:5000,pay:'75c',color:'#d4a843',perks:'Full agency control'},
+];
+
+const STAFF = [
+  {name:'CEO_GlobalBank',rank:'Executive Director',rankColor:'#d4a843',division:'Leadership',online:true,emoji:'👑',tier:'leadership'},
+  {name:'Director_Smith',rank:'Director',rankColor:'#ff8c00',division:'Internal Affairs',online:true,emoji:'🎖',tier:'leadership'},
+  {name:'xHabboKing',rank:'Senior Manager',rankColor:'#f0a030',division:'Security',online:true,emoji:'🛡',tier:'director'},
+  {name:'xCryptoQueen',rank:'Division Head',rankColor:'#40e0d0',division:'Training',online:false,emoji:'📚',tier:'director'},
+  {name:'xIA_Chief',rank:'Director',rankColor:'#ff8c00',division:'Int. Affairs',online:false,emoji:'🔍',tier:'director'},
+  {name:'xDiplomacy',rank:'Director',rankColor:'#ff8c00',division:'Ext. Affairs',online:true,emoji:'🌐',tier:'director'},
+  {name:'xMediaPro',rank:'Manager',rankColor:'#ffd700',division:'Media',online:true,emoji:'🎨',tier:'director'},
+  {name:'xEventMaster',rank:'Manager',rankColor:'#ffd700',division:'Events',online:false,emoji:'🎉',tier:'director'},
+  {name:'xTrainer01',rank:'Senior Associate',rankColor:'#80cfff',division:'Training',online:true,emoji:'🎓',tier:'staff'},
+  {name:'xSecurity02',rank:'Associate',rankColor:'#60b8ff',division:'Security',online:false,emoji:'🔒',tier:'staff'},
+  {name:'xFinance03',rank:'Associate',rankColor:'#60b8ff',division:'Finance',online:true,emoji:'💰',tier:'staff'},
+  {name:'xNewbie04',rank:'Trainee',rankColor:'#888',division:'General',online:true,emoji:'🌱',tier:'staff'},
+];
+
+const DIV_DATA = {
+  ia:{name:'🛡️ Internal Affairs',desc:'Investigates staff conduct, handles reports, and ensures policy compliance across all divisions.',leader:'TBA',reqs:'Senior Manager+, 6+ months service',tasks:'Investigate reports, conduct audits, issue warnings, manage appeals.',members:[]},
+  ea:{name:'🌐 External Affairs',desc:'Manages inter-agency diplomacy, alliances, treaties, and public relations with other Habbo communities.',leader:'TBA',reqs:'Manager+, strong communication skills',tasks:'Diplomatic meetings, alliance negotiations, public statements.',members:[]},
+  finance:{name:'💰 Financial Department',desc:'Manages the agency treasury, processes pay, tracks budgets, and oversees credit transactions.',leader:'TBA',reqs:'Senior Associate+, trusted member',tasks:'Process weekly pay, track budgets, audit expenses.',members:[]},
+  security:{name:'🔒 Security Team',desc:'Enforces room rules, manages blacklist, conducts background checks, and protects agency from threats.',leader:'TBA',reqs:'Associate+, zero infractions',tasks:'Room moderation, entry checks, blacklist maintenance.',members:[]},
+  training:{name:'📚 Training Department',desc:'Onboards new recruits, conducts training sessions, and develops learning resources for all ranks.',leader:'TBA',reqs:'Manager+, trainer certification',tasks:'Conduct trainings, maintain records, develop curriculum.',members:[]},
+  media:{name:'🎨 Media Team',desc:'Creates graphics, designs announcements, manages social media, and builds Global Bank\'s visual brand.',leader:'TBA',reqs:'Senior Associate+, creative skills',tasks:'Design graphics, post announcements, manage branding.',members:[]},
+  events:{name:'🎉 Events Team',desc:'Plans and hosts in-room games, competitions, special events, and keeps the community engaged.',leader:'TBA',reqs:'Associate+, active participation',tasks:'Plan events, host sessions, track attendance.',members:[]},
+};
+
+// ============ NAVIGATION ============
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Update nav
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(id.toLowerCase().split('-')[0]) ||
+      (id==='home' && b.textContent==='Home'));
+  });
+  if (id==='events') buildCalendar();
+  if (id==='ranks') buildRanks();
+  if (id==='staff') buildStaff('all');
+  if (id==='training') loadTrainingLog();
+  if (id==='admin') buildAdminUsers();
+  closeMobile();
+}
+function setActive(btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setActivePage(id) {
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if(b.textContent.toLowerCase().includes(id)) b.classList.add('active');
+  });
+}
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+function toggleNotif() {
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+
+// ============ AUTH ============
+function switchPortalTab(tab, el) {
+  document.getElementById('loginForm').style.display = tab==='login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab==='register' ? 'block' : 'none';
+  document.getElementById('forgotForm').style.display = 'none';
+  document.querySelectorAll('.portal-tab').forEach((t,i) => {
+    t.classList.toggle('active', (tab==='login' && i===0)||(tab==='register' && i===1));
+  });
+  // Generate motto code
+  if(tab==='register') {
+    document.getElementById('mottoCode').textContent = 'GB-VERIFY-' + Math.random().toString(36).substr(2,6).toUpperCase();
+  }
+  clearAlert();
+}
+function showForgot() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('forgotForm').style.display = 'block';
+  document.querySelectorAll('.portal-tab').forEach(t => t.classList.remove('active'));
+}
+function handleLogin() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!user || !pass) { showPortalAlert('Please fill in all fields.','error'); return; }
+  const db = getDB();
+  if (db[user] && db[user].pass === pass) {
+    if (db[user].status === 'banned') { showPortalAlert('Your account has been banned. Contact an admin.','error'); return; }
+    currentUser = db[user];
+    isAdmin = currentUser.admin;
+    loginSuccess();
+  } else {
+    showPortalAlert('Invalid username or password.','error');
+  }
+}
+function handleRegister() {
+  const user = document.getElementById('regUser').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  if (!user || !email || !pass) { showPortalAlert('Please fill in all fields.','error'); return; }
+  if (pass !== pass2) { showPortalAlert('Passwords do not match.','error'); return; }
+  const db = getDB();
+  if (db[user]) { showPortalAlert('Username already registered.','error'); return; }
+  const today = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  db[user] = {
+    pass, name:user, rank:'Trainee', rankLabel:'TRAINEE', motto:'New to Global Bank',
+    admin:false, email, division:'General Staff', joined:today,
+    sessions:0, points:0, trainings:0, status:'active', _real:true
+  };
+  saveDB(db);
+  // Add to security DB
+  const sec = getSecDB();
+  sec[user.toLowerCase()] = {status:'authorized', rank:'Trainee', division:'General', joined:today, notes:'New member'};
+  saveSecDB(sec);
+  addSysLog(`[REGISTER] New account: ${user}`);
+  updateLiveStats();
+  showPortalAlert('Account created! You can now log in.','success');
+  setTimeout(() => switchPortalTab('login', null), 2000);
+}
+function handleForgot() {
+  const user = document.getElementById('forgotUser').value.trim();
+  if (!user) { showPortalAlert('Please enter your username.','error'); return; }
+  showPortalAlert('Reset link sent! (Demo mode)','success');
+}
+function loginSuccess() {
+  document.getElementById('authSection').style.display = 'none';
+  const dash = document.getElementById('dashSection');
+  dash.classList.add('active');
+  dash.style.display = 'block';
+  const displayName = currentUser.displayName || currentUser.name;
+  document.getElementById('dashUsername').textContent = displayName;
+  document.getElementById('dashRank').textContent = 'Rank: ' + currentUser.rank;
+  document.getElementById('dashName').textContent = displayName;
+  document.getElementById('dashRankBadge').textContent = currentUser.rankLabel;
+  document.getElementById('dashMotto').textContent = '"' + (currentUser.motto || '') + '"';
+  // Avatar
+  const avatarEl = document.getElementById('dashAvatar');
+  if (currentUser.avatar) {
+    avatarEl.innerHTML = `<img src="${currentUser.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  } else {
+    avatarEl.textContent = currentUser.admin ? '⚙' : '👤';
+  }
+  // Fill profile section
+  fillProfileSection();
+  // Fill overview stats
+  document.querySelectorAll('.mini-stat-val')[0].textContent = currentUser.sessions || 0;
+  document.querySelectorAll('.mini-stat-val')[1].textContent = currentUser.points || 0;
+  document.querySelectorAll('.mini-stat-val')[2].textContent = currentUser.trainings || 0;
+  document.getElementById('loginBtn').style.display = 'none';
+  document.getElementById('logoutBtn').style.display = 'inline-flex';
+  if (isAdmin) document.getElementById('adminBtn').style.display = 'inline-flex';
+  addSysLog('[LOGIN] ' + currentUser.name + ' logged in');
+  renderActivityLog();
+  renderNotifications();
+  renderHomeAnnouncements();
+  updatePromoStatusCard();
+  renderPromotionHistory();
+}
+function fillProfileSection() {
+  if (!currentUser) return;
+  const displayName = currentUser.displayName || currentUser.name;
+  document.getElementById('profileName').textContent = displayName;
+  document.getElementById('profileRankLabel').textContent = currentUser.rankLabel || currentUser.rank.toUpperCase();
+  document.getElementById('profileJoined').textContent = 'Member since: ' + (currentUser.joined || '—');
+  document.getElementById('profileRankVal').textContent = currentUser.rank;
+  document.getElementById('profileDivVal').textContent = currentUser.division || 'General Staff';
+  document.getElementById('profileSessions').textContent = currentUser.sessions || 0;
+  document.getElementById('profilePoints').textContent = currentUser.points || 0;
+  document.getElementById('editDisplayName').value = currentUser.displayName || currentUser.name;
+  document.getElementById('editMotto').value = currentUser.motto || '';
+  document.getElementById('editBio').value = currentUser.bio || '';
+  document.getElementById('editPassCurrent').value = '';
+  document.getElementById('editPassNew').value = '';
+  document.getElementById('editPassConfirm').value = '';
+  // Avatar
+  const bigAvatar = document.getElementById('profileAvatarBig');
+  if (currentUser.avatar) {
+    bigAvatar.innerHTML = `<img src="${currentUser.avatar}" style="width:100%;height:100%;object-fit:cover;">`;
+  } else {
+    bigAvatar.textContent = currentUser.admin ? '⚙' : '👤';
+  }
+}
+function handleAvatarUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('Image must be under 2MB.', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const dataUrl = e.target.result;
+    currentUser.avatar = dataUrl;
+    const db = getDB();
+    if (db[currentUser.name]) { db[currentUser.name].avatar = dataUrl; saveDB(db); }
+    // Update all avatar spots
+    document.getElementById('profileAvatarBig').innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;">`;
+    const dashAv = document.getElementById('dashAvatar');
+    dashAv.innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    showToast('Profile picture updated!', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+function logout() {
+  currentUser = null; isAdmin = false;
+  document.getElementById('authSection').style.display = 'block';
+  document.getElementById('dashSection').style.display = 'none';
+  document.getElementById('dashSection').classList.remove('active');
+  document.getElementById('loginBtn').style.display = 'inline-flex';
+  document.getElementById('logoutBtn').style.display = 'none';
+  document.getElementById('adminBtn').style.display = 'none';
+  showPage('home');
+  showToast('Logged out successfully.','info');
+}
+function showPortalAlert(msg, type) {
+  const el = document.getElementById('alert-box');
+  el.className = 'alert alert-' + (type==='error'?'error':type==='success'?'success':'info');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function clearAlert() {
+  const el = document.getElementById('alert-box');
+  el.style.display = 'none';
+}
+function showAlert(msg, type) {
+  showToast(msg, type);
+}
+function saveProfile() {
+  if (!currentUser) return;
+  const db = getDB();
+  const u = db[currentUser.name];
+  if (!u) return;
+  // Display name
+  const newName = document.getElementById('editDisplayName').value.trim();
+  if (newName) { u.displayName = newName; currentUser.displayName = newName; }
+  // Motto
+  const newMotto = document.getElementById('editMotto').value.trim();
+  u.motto = newMotto; currentUser.motto = newMotto;
+  // Bio
+  const newBio = document.getElementById('editBio').value.trim();
+  u.bio = newBio; currentUser.bio = newBio;
+  // Password change
+  const curPass = document.getElementById('editPassCurrent').value;
+  const newPass = document.getElementById('editPassNew').value;
+  const confPass = document.getElementById('editPassConfirm').value;
+  if (curPass || newPass || confPass) {
+    if (curPass !== u.pass) { showToast('Current password is incorrect.', 'error'); return; }
+    if (!newPass) { showToast('New password cannot be empty.', 'error'); return; }
+    if (newPass !== confPass) { showToast('New passwords do not match.', 'error'); return; }
+    u.pass = newPass; currentUser.pass = newPass;
+    pushNotification('🔒 Password Changed', 'Your password was updated successfully.');
+  }
+  saveDB(db);
+  // Refresh UI
+  const displayName = currentUser.displayName || currentUser.name;
+  document.getElementById('dashUsername').textContent = displayName;
+  document.getElementById('dashName').textContent = displayName;
+  document.getElementById('dashMotto').textContent = '"' + currentUser.motto + '"';
+  fillProfileSection();
+  showToast('Profile saved!', 'success');
+  addSysLog('[PROFILE] ' + currentUser.name + ' updated their profile');
+}
+function renderActivityLog() {
+  const log = getActivityLog();
+  const el = document.getElementById('activityLogList');
+  if (!el) return;
+  if (log.length === 0) return;
+  el.innerHTML = log.slice(0,10).map(item => `
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--blue2);"></div>
+      <div class="activity-text">${item.msg}</div>
+      <div class="activity-time">${item.time}</div>
+    </div>`).join('');
+}
+
+// ============ NOTIFICATIONS ============
+function getNotifications() {
+  try { return JSON.parse(localStorage.getItem('gb_notifs_' + (currentUser ? currentUser.name : '')) || '[]'); } catch(e) { return []; }
+}
+function saveNotifications(notifs) {
+  localStorage.setItem('gb_notifs_' + (currentUser ? currentUser.name : ''), JSON.stringify(notifs));
+}
+function pushNotification(title, text) {
+  if (!currentUser) return;
+  const notifs = getNotifications();
+  notifs.unshift({title, text, time: new Date().toLocaleTimeString()});
+  if (notifs.length > 30) notifs.pop();
+  saveNotifications(notifs);
+  renderNotifications();
+}
+function renderNotifications() {
+  const notifs = getNotifications();
+  const list = document.getElementById('notifList');
+  const badge = document.querySelector('.notif-badge');
+  if (!list) return;
+  if (notifs.length === 0) {
+    list.innerHTML = `<div style="text-align:center;color:var(--text3);padding:40px 0;font-size:0.85rem;">No notifications yet.</div>`;
+    if (badge) badge.style.display = 'none';
+    return;
+  }
+  list.innerHTML = notifs.map((n,i) => `
+    <div class="notif-item">
+      <div class="notif-title">${n.title}</div>
+      <div class="notif-text">${n.text}</div>
+      <div class="notif-time">${n.time}</div>
+    </div>`).join('');
+  if (badge) { badge.textContent = notifs.length; badge.style.display = 'inline-flex'; }
+}
+function clearNotifs() {
+  if (!currentUser) return;
+  saveNotifications([]);
+  renderNotifications();
+  toggleNotif();
+}
+
+// ============ TRAINING STATS ============
+function updateTrainingStats() {
+  const log = getTrainingLog();
+  const total = log.length;
+  const passed = log.filter(e => e.result === 'pass').length;
+  const passRate = total > 0 ? Math.round((passed / total) * 100) + '%' : '—';
+  const trainers = [...new Set(log.map(e => e.trainer).filter(Boolean))].length;
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const thisWeek = log.filter(e => {
+    try { return new Date(e.date).getTime() > weekAgo; } catch(x) { return false; }
+  }).length;
+  const t = document.getElementById('statTotalTrainings');
+  const p = document.getElementById('statPassRate');
+  const tr = document.getElementById('statTrainers');
+  const tw = document.getElementById('statThisWeek');
+  if (t) t.textContent = total;
+  if (p) p.textContent = passRate;
+  if (tr) tr.textContent = trainers;
+  if (tw) tw.textContent = thisWeek;
+}
+
+// ============ DASHBOARD ============
+function showDashSection(id, el) {
+  document.querySelectorAll('[id^="ds-"]').forEach(s => s.style.display = 'none');
+  const sec = document.getElementById('ds-' + id);
+  if (sec) sec.style.display = 'block';
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (id === 'promotions') { updatePromoStatusCard(); renderPromotionHistory(); }
+  if (id === 'profile') fillProfileSection();
+}
+function applyPromotion() {
+  if (!currentUser) return;
+  const nextRank = getNextRank(currentUser.rank);
+  if (!nextRank) { showToast('You are already at the highest rank.', 'info'); return; }
+  const reqs = getPromoRequests();
+  if (reqs.find(r => r.username === currentUser.name && r.status === 'pending')) {
+    showToast('You already have a pending request.', 'warning'); return;
+  }
+  reqs.push({username: currentUser.name, currentRank: currentUser.rank, nextRank, status:'pending', date: new Date().toLocaleString()});
+  savePromoRequests(reqs);
+  updatePromoStatusCard();
+  showToast('Promotion request submitted! Awaiting admin approval.', 'success');
+  pushNotification('🏆 Promotion Requested', `Your request to be promoted to ${nextRank} is pending admin approval.`);
+  addSysLog(`[PROMO] ${currentUser.name} applied for promotion to ${nextRank}`);
+}
+
+// ============ DIVISIONS ============
+function openDivModal(key) {
+  const d = DIV_DATA[key];
+  if (!d) return;
+  document.getElementById('divModalTitle').textContent = d.name;
+  document.getElementById('divModalContent').innerHTML = `
+    <p style="color:var(--text2);margin-bottom:24px;line-height:1.7;">${d.desc}</p>
+    <div class="info-grid" style="margin-bottom:20px;">
+      <div class="info-item"><label>DIVISION HEAD</label><span class="val text-gold">${d.leader}</span></div>
+      <div class="info-item"><label>REQUIREMENTS</label><span class="val">${d.reqs}</span></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">RESPONSIBILITIES</label>
+      <p style="color:var(--text2);font-size:0.875rem;">${d.tasks}</p>
+    </div>
+    <div class="form-group mt-16">
+      <label class="form-label">MEMBERS (${d.members.length})</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        ${d.members.map(m => `<span class="badge badge-blue">${m}</span>`).join('')}
+      </div>
+    </div>
+    <div style="margin-top:24px;">
+      <button class="btn btn-gold" onclick="closeDivModal();showPage('portal');">Apply to Division</button>
+    </div>`;
+  document.getElementById('divModal').classList.add('open');
+}
+function closeDivModal() {
+  document.getElementById('divModal').classList.remove('open');
+}
+
+// ============ STAFF ============
+function buildStaff(filter) {
+  const grid = document.getElementById('staffGrid');
+  const db = getDB();
+  const rankColors = {
+    'Trainee':'#888','Associate':'#60b8ff','Senior Associate':'#80cfff',
+    'Junior Manager':'#40e0d0','Manager':'#ffd700','Senior Manager':'#f0a030',
+    'Director':'#ff8c00','Executive Director':'#d4a843'
+  };
+  const rankEmojis = {
+    'Trainee':'🌱','Associate':'💼','Senior Associate':'📊',
+    'Junior Manager':'📋','Manager':'🏅','Senior Manager':'🛡',
+    'Director':'🎖','Executive Director':'👑'
+  };
+  let users = Object.values(db).filter(u => u.status !== 'banned');
+  if (filter === 'leadership') users = users.filter(u => ['Director','Executive Director'].includes(u.rank));
+  else if (filter === 'director') users = users.filter(u => ['Manager','Senior Manager'].includes(u.rank));
+  else if (filter === 'staff') users = users.filter(u => ['Trainee','Associate','Senior Associate','Junior Manager'].includes(u.rank));
+  if (users.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text3);padding:40px;">No staff members found.</div>`;
+    return;
+  }
+  grid.innerHTML = users.map(u => {
+    const color = rankColors[u.rank] || '#888';
+    const emoji = rankEmojis[u.rank] || '👤';
+    return `<div class="staff-card">
+      <div class="staff-avatar">${emoji}</div>
+      <div class="staff-name">${u.name}</div>
+      <div class="staff-rank-badge" style="background:rgba(255,255,255,0.06);color:${color};border:1px solid ${color}30;">${u.rank}</div>
+      <div class="staff-motto">${u.division || 'General Staff'}</div>
+      <div class="staff-online">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--text3);display:inline-block;"></span>
+        <span style="font-size:0.78rem;color:var(--text3);">Member</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterStaff(filter) {
+  buildStaff(filter);
+  document.querySelectorAll('#page-staff .btn').forEach(b => {
+    b.className = 'btn btn-sm ' + (b.textContent.toLowerCase().includes(filter)||
+      (filter==='all'&&b.textContent==='All Staff') ? 'btn-gold' : 'btn-ghost');
+  });
+}
+
+// ============ RANKS ============
+function buildRanks() {
+  const tbody = document.getElementById('rankTableBody');
+  tbody.innerHTML = RANKS.map(r => `
+    <tr>
+      <td><div class="rank-badge"><div class="rank-dot" style="background:${r.color};box-shadow:0 0 6px ${r.color};"></div><span class="rank-name" style="color:${r.color};">${r.name}</span></div></td>
+      <td style="color:var(--text3);">Level ${r.level}</td>
+      <td>${r.sessions === 0 ? '<span style="color:var(--text3);">—</span>' : r.sessions}</td>
+      <td>${r.points === 0 ? '<span style="color:var(--text3);">—</span>' : r.points}</td>
+      <td style="color:var(--gold);font-weight:700;">${r.pay}</td>
+      <td style="font-size:0.8rem;color:var(--text2);">${r.perks}</td>
+    </tr>`).join('');
+
+  // Leaderboard — live from real users
+  const lb = document.getElementById('leaderboard');
+  const db = getDB();
+  const ranked = Object.values(db)
+    .filter(u => !u.admin && u.status !== 'banned')
+    .sort((a,b) => (b.points||0) - (a.points||0))
+    .slice(0,10);
+  const rankEmojis = {'Trainee':'🌱','Associate':'💼','Senior Associate':'📊','Junior Manager':'📋','Manager':'🏅','Senior Manager':'🛡','Director':'🎖','Executive Director':'👑'};
+  if (ranked.length === 0) {
+    lb.innerHTML = `<div style="text-align:center;color:var(--text3);padding:40px;">No members yet. Be the first to join!</div>`;
+  } else {
+    lb.innerHTML = ranked.map((p,i) => `
+      <div class="leaderboard-item">
+        <div class="lb-rank ${i===0?'first':i===1?'second':i===2?'third':''}">#${i+1}</div>
+        <div class="lb-avatar">${p.avatar ? `<img src="${p.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : (rankEmojis[p.rank]||'👤')}</div>
+        <div class="lb-info">
+          <div class="lb-name">${p.displayName || p.name}</div>
+          <div class="lb-rank-label">${p.rank}</div>
+        </div>
+        <div class="lb-score">${(p.points||0).toLocaleString()} pts</div>
+      </div>`).join('');
+  }
+}
+
+// ============ SECURITY ============
+function runSecSearch() {
+  const query = document.getElementById('secSearchInput').value.trim().toLowerCase();
+  const resultEl = document.getElementById('secResult');
+  if (!query) return;
+  const sec = getSecDB();
+  const data = sec[query];
+  resultEl.style.display = 'block';
+  if (!data) {
+    resultEl.innerHTML = `<div class="result-card"><span class="status-badge status-unauthorized">⚠ NOT FOUND</span>
+      <p style="margin-top:16px;color:var(--text2);">User "${query}" is not in the Global Bank system.</p></div>`;
+    return;
+  }
+  const statusClass = data.status==='authorized'?'status-authorized':data.status==='banned'?'status-banned':'status-unauthorized';
+  const statusIcon = data.status==='authorized'?'✅':'🚫';
+  resultEl.innerHTML = `<div class="result-card">
+    <span class="status-badge ${statusClass}">${statusIcon} ${data.status.toUpperCase()}</span>
+    <div class="info-grid mt-16">
+      <div class="info-item"><label>USERNAME</label><span class="val">${query}</span></div>
+      <div class="info-item"><label>RANK</label><span class="val text-gold">${data.rank}</span></div>
+      <div class="info-item"><label>DIVISION</label><span class="val">${data.division}</span></div>
+      <div class="info-item"><label>JOIN DATE</label><span class="val">${data.joined}</span></div>
+    </div>
+    <div style="margin-top:16px;padding:12px;background:rgba(255,255,255,0.03);border-radius:var(--radius);">
+      <label class="form-label">NOTES</label>
+      <p style="color:var(--text2);font-size:0.875rem;margin-top:4px;">${data.notes}</p>
+    </div>
+  </div>`;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && document.getElementById('secSearchInput') === document.activeElement) runSecSearch();
+});
+
+// ============ TRAINING ============
+function loadTrainingLog() {
+  const tbody = document.getElementById('trainingLog');
+  if (!tbody) return;
+  const log = getTrainingLog();
+  if (log.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--text3);padding:16px;">No training sessions logged yet.</td></tr>`;
+  } else {
+    tbody.innerHTML = log.map(e => {
+      const badgeClass = e.result==='pass'?'pass-badge':e.result==='fail'?'fail-badge':'pending-badge';
+      return `<tr><td>${e.trainee}</td><td>${e.type}</td><td><span class="${badgeClass}">${e.result.toUpperCase()}</span></td></tr>`;
+    }).join('');
+  }
+  updateTrainingStats();
+}
+function logTraining() {
+  const trainee = document.getElementById('traineeInput').value.trim();
+  const type = document.getElementById('trainingType').value;
+  const result = document.getElementById('trainingResult').value;
+  const comments = document.getElementById('trainingComments').value.trim();
+  if (!trainee) { showToast('Please enter a trainee username.','error'); return; }
+  const today = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  const trainer = currentUser ? currentUser.name : 'Unknown';
+  const entry = {trainee, type, result, comments, trainer, date: today};
+  // Save to localStorage
+  const log = getTrainingLog();
+  log.unshift(entry);
+  saveTrainingLog(log);
+  // Update trainee's training count
+  const db = getDB();
+  if (db[trainee]) { db[trainee].trainings = (db[trainee].trainings || 0) + 1; saveDB(db); }
+  // Render row
+  const tbody = document.getElementById('trainingLog');
+  const badgeClass = result==='pass'?'pass-badge':result==='fail'?'fail-badge':'pending-badge';
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${trainee}</td><td>${type}</td><td><span class="${badgeClass}">${result.toUpperCase()}</span></td>`;
+  tbody.insertBefore(row, tbody.firstChild);
+  document.getElementById('traineeInput').value = '';
+  document.getElementById('trainingComments').value = '';
+  updateTrainingStats();
+  showToast('Training session logged!', 'success');
+  addSysLog(`[TRAINING] ${trainee} — ${type} — ${result.toUpperCase()}`);
+}
+
+// ============ CALENDAR ============
+function buildCalendar() {
+  const now = new Date();
+  document.getElementById('calMonthLabel').textContent = now.toLocaleString('default', {month:'long', year:'numeric'});
+  const grid = document.getElementById('calendarGrid');
+  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+  const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+  const events = {10:'Training',11:'Anniversary',12:'Meeting',17:'Training',24:'Training',31:'Review'};
+  let html = days.map(d => `<div class="cal-header">${d}</div>`).join('');
+  for (let i=0;i<firstDay;i++) html += '<div class="cal-day"></div>';
+  for (let d=1;d<=daysInMonth;d++) {
+    const isToday = d===now.getDate();
+    const ev = events[d];
+    html += `<div class="cal-day${isToday?' today':''}">
+      <div class="day-num">${d}</div>
+      ${ev?`<div class="cal-event${d===11?' gold':''}">${ev}</div>`:''}
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ============ ADMIN ============
+function switchAdmin(tab, el) {
+  document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('admin-'+tab).classList.add('active');
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (tab === 'promotions') buildPromoRequests();
+  if (tab === 'announcements') renderAdminAnnouncements();
+}
+function buildAdminUsers() {
+  const tbody = document.getElementById('adminUsersTable');
+  if (!tbody) return;
+  const db = getDB();
+  const users = Object.values(db).filter(u => u.name !== 'admin'); // keep all except root admin
+  if (users.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:24px;">No registered users yet.</td></tr>`;
+  } else {
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td><strong>${u.name}</strong></td>
+        <td style="color:var(--gold);">${u.rank}</td>
+        <td>${u.division || '—'}</td>
+        <td>${u.joined || '—'}</td>
+        <td>${u.status==='banned'?'<span class="badge badge-red">BANNED</span>':'<span class="badge badge-green">ACTIVE</span>'}</td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-ghost" onclick="adminEditUser('${u.name}')">Edit</button>
+          ${u.status==='banned'
+            ? `<button class="btn btn-sm btn-green" onclick="adminUnban('${u.name}')">Unban</button>`
+            : `<button class="btn btn-sm btn-danger" onclick="adminBan('${u.name}')">Ban</button>`}
+          <button class="btn btn-sm" style="background:rgba(255,64,96,0.25);color:var(--red);border:1px solid var(--red);" onclick="adminDeleteUser('${u.name}')">🗑 Delete</button>
+          ${u.admin ? `<button class="btn btn-sm btn-ghost" onclick="adminRemoveAdmin('${u.name}')">Remove Admin</button>` : `<button class="btn btn-sm" style="background:rgba(212,168,67,0.15);color:var(--gold);border:1px solid var(--gold)30;" onclick="adminMakeAdmin('${u.name}')">⚙ Make Admin</button>`}
+        </td>
+      </tr>`).join('');
+  }
+  // Update overview stats
+  const totalEl = document.querySelector('#admin-overview .mini-stat-val');
+  if (totalEl) totalEl.textContent = users.length;
+  // Refresh bans table
+  const banTbody = document.getElementById('adminBanTable');
+  if (banTbody) {
+    const banned = users.filter(u => u.status === 'banned');
+    banTbody.innerHTML = banned.length === 0
+      ? `<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px;">No banned users.</td></tr>`
+      : banned.map(u => `<tr>
+          <td>${u.name}</td><td>—</td><td>Admin</td><td>${u.joined||'—'}</td>
+          <td><button class="btn btn-green btn-sm" onclick="adminUnban('${u.name}')">Unban</button></td>
+        </tr>`).join('');
+  }
+  // Refresh public ban list
+  const pubBans = document.getElementById('publicBanList');
+  if (pubBans) {
+    const banned = users.filter(u => u.status === 'banned');
+    pubBans.innerHTML = banned.length === 0
+      ? `<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px;">No banned users.</td></tr>`
+      : banned.map(u => `<tr>
+          <td>${u.name}</td><td>—</td><td>Admin</td><td>${u.joined||'—'}</td>
+          <td><span class="badge badge-red">BANNED</span></td>
+        </tr>`).join('');
+  }
+  // Refresh admin action log
+  const actionLog = document.getElementById('adminActionLog');
+  if (actionLog) {
+    const log = getActivityLog().filter(e => e.msg.startsWith('[ADMIN]') || e.msg.startsWith('[REGISTER]') || e.msg.startsWith('[BAN]'));
+    actionLog.innerHTML = log.length === 0
+      ? `<div style="color:var(--text3);font-size:0.85rem;padding:8px 0;">No actions yet.</div>`
+      : log.slice(0,10).map(e => `<div class="activity-item">
+          <div class="activity-dot" style="background:var(--blue2);"></div>
+          <div class="activity-text">${e.msg}</div>
+          <div class="activity-time">${e.time}</div>
+        </div>`).join('');
+  }
+  // Refresh sys logs
+  const sysLogs = document.getElementById('sysLogs');
+  if (sysLogs) {
+    const log = getActivityLog();
+    sysLogs.innerHTML = log.length === 0
+      ? `<div style="color:var(--text3);font-size:0.85rem;padding:8px 0;">No activity yet.</div>`
+      : log.slice(0,20).map(e => `<div class="activity-item">
+          <div class="activity-dot" style="background:var(--blue2);"></div>
+          <div class="activity-text">${e.msg}</div>
+          <div class="activity-time">${e.time}</div>
+        </div>`).join('');
+  }
+}
+function adminDeleteUser(username) {
+  if (!confirm(`Permanently delete account "${username}"? This cannot be undone.`)) return;
+  const db = getDB();
+  delete db[username];
+  saveDB(db);
+  const sec = getSecDB();
+  delete sec[username.toLowerCase()];
+  saveSecDB(sec);
+  addSysLog(`[ADMIN] ${currentUser.name} deleted account: ${username}`);
+  buildAdminUsers();
+  updateLiveStats();
+  showToast(`${username} has been deleted.`, 'error');
+}
+function adminBan(username) {
+  if (!confirm(`Ban user "${username}"?`)) return;
+  const db = getDB();
+  if (db[username]) { db[username].status = 'banned'; saveDB(db); }
+  const sec = getSecDB();
+  if (sec[username.toLowerCase()]) { sec[username.toLowerCase()].status = 'banned'; saveSecDB(sec); }
+  addSysLog(`[ADMIN] ${currentUser.name} banned user: ${username}`);
+  buildAdminUsers();
+  showToast(`${username} has been banned.`, 'warning');
+}
+function adminUnban(username) {
+  const db = getDB();
+  if (db[username]) { db[username].status = 'active'; saveDB(db); }
+  const sec = getSecDB();
+  if (sec[username.toLowerCase()]) { sec[username.toLowerCase()].status = 'authorized'; saveSecDB(sec); }
+  addSysLog(`[ADMIN] ${currentUser.name} unbanned user: ${username}`);
+  buildAdminUsers();
+  showToast(`${username} has been unbanned.`, 'success');
+}
+function adminEditUser(username) {
+  const db = getDB();
+  const u = db[username];
+  if (!u) return;
+  const newRank = prompt(`Edit rank for ${username}:`, u.rank);
+  if (newRank === null) return;
+  u.rank = newRank;
+  u.rankLabel = newRank.toUpperCase();
+  db[username] = u;
+  saveDB(db);
+  const sec = getSecDB();
+  if (sec[username.toLowerCase()]) { sec[username.toLowerCase()].rank = newRank; saveSecDB(sec); }
+  addSysLog(`[ADMIN] ${currentUser.name} updated rank for ${username} → ${newRank}`);
+  buildAdminUsers();
+  showToast(`${username} rank updated to ${newRank}.`, 'success');
+}
+function adminMakeAdmin(username) {
+  if (!confirm(`Grant admin access to "${username}"? They will be able to manage the entire site.`)) return;
+  const db = getDB();
+  if (!db[username]) return;
+  db[username].admin = true;
+  saveDB(db);
+  addSysLog(`[ADMIN] ${currentUser.name} granted admin to: ${username}`);
+  buildAdminUsers();
+  showToast(`${username} is now an admin.`, 'success');
+}
+function adminRemoveAdmin(username) {
+  if (!confirm(`Remove admin access from "${username}"?`)) return;
+  const db = getDB();
+  if (!db[username]) return;
+  db[username].admin = false;
+  saveDB(db);
+  addSysLog(`[ADMIN] ${currentUser.name} removed admin from: ${username}`);
+  buildAdminUsers();
+  showToast(`${username} admin access removed.`, 'warning');
+}
+function demoteUser() {
+  const username = document.getElementById('demoteUsername').value.trim();
+  const newRank = document.getElementById('demoteRank').value;
+  if (!username) { showToast('Enter a username.', 'error'); return; }
+  const db = getDB();
+  if (!db[username]) { showToast('User not found.', 'error'); return; }
+  const oldRank = db[username].rank;
+  db[username].rank = newRank;
+  db[username].rankLabel = newRank.toUpperCase();
+  saveDB(db);
+  const sec = getSecDB();
+  if (sec[username.toLowerCase()]) { sec[username.toLowerCase()].rank = newRank; saveSecDB(sec); }
+  // Save demotion to user's promotion history
+  const promos = getUserPromotions(username);
+  promos.unshift({date: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), from: oldRank, to: newRank, by: currentUser.name, type:'demotion'});
+  saveUserPromotions(username, promos);
+  addSysLog(`[DEMOTE] ${currentUser.name} demoted ${username}: ${oldRank} → ${newRank}`);
+  buildAdminUsers();
+  document.getElementById('demoteUsername').value = '';
+  showToast(`${username} demoted to ${newRank}.`, 'warning');
+  // Post auto-announcement
+  const announces = getAnnouncements();
+  announces.unshift({title:`Staff Update: ${username}`, content:`${username} has been demoted from ${oldRank} to ${newRank}.`, category:'update', postedBy: currentUser.name, date: new Date().toLocaleString()});
+  if (announces.length > 5) announces.pop();
+  saveAnnouncements(announces);
+  renderHomeAnnouncements();
+}
+
+// ============ ANNOUNCEMENTS ============
+function getAnnouncements() {
+  try { return JSON.parse(localStorage.getItem('gb_announcements') || '[]'); } catch(e) { return []; }
+}
+function saveAnnouncements(a) { localStorage.setItem('gb_announcements', JSON.stringify(a)); }
+function postAnnouncement() {
+  const title = document.getElementById('announceTitle').value.trim();
+  const category = document.getElementById('announceCategory').value;
+  const content = document.getElementById('announceContent').value.trim();
+  if (!title || !content) { showToast('Fill in title and content.', 'error'); return; }
+  const announces = getAnnouncements();
+  announces.unshift({title, content, category, postedBy: currentUser.name, date: new Date().toLocaleString()});
+  if (announces.length > 5) announces.pop(); // keep max 5
+  saveAnnouncements(announces);
+  document.getElementById('announceTitle').value = '';
+  document.getElementById('announceContent').value = '';
+  renderHomeAnnouncements();
+  renderAdminAnnouncements();
+  addSysLog(`[ANNOUNCE] ${currentUser.name} posted: "${title}"`);
+  showToast('Announcement posted!', 'success');
+}
+function renderHomeAnnouncements() {
+  const el = document.getElementById('homeAnnouncements');
+  if (!el) return;
+  const announces = getAnnouncements();
+  if (announces.length === 0) {
+    el.innerHTML = `<div style="text-align:center;color:var(--text3);padding:40px;">No announcements yet.</div>`;
+    return;
+  }
+  const catConfig = {
+    important:{color:'var(--gold)',bg:'rgba(212,168,67,0.1)',icon:'📢'},
+    promotion:{color:'var(--blue2)',bg:'rgba(0,191,255,0.1)',icon:'🏆'},
+    event:{color:'var(--green)',bg:'rgba(0,255,157,0.1)',icon:'📅'},
+    update:{color:'var(--text2)',bg:'rgba(255,255,255,0.05)',icon:'📋'},
+  };
+  el.innerHTML = announces.map(a => {
+    const cfg = catConfig[a.category] || catConfig.update;
+    return `<div class="announce-card">
+      <div class="announce-icon" style="background:${cfg.bg};">${cfg.icon}</div>
+      <div class="announce-info">
+        <div class="tag" style="color:${cfg.color};">${(a.category||'update').toUpperCase()}</div>
+        <h4>${a.title}</h4>
+        <p>${a.content}</p>
+        <div class="announce-meta">Posted by ${a.postedBy} • ${a.date}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderAdminAnnouncements() {
+  const el = document.getElementById('adminAnnounceList');
+  if (!el) return;
+  const announces = getAnnouncements();
+  if (announces.length === 0) {
+    el.innerHTML = `<div style="color:var(--text3);font-size:0.85rem;">No announcements posted yet.</div>`;
+    return;
+  }
+  el.innerHTML = announces.map((a,i) => `
+    <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div>
+        <div style="font-weight:700;margin-bottom:4px;">${a.title}</div>
+        <div style="color:var(--text2);font-size:0.82rem;">${a.content}</div>
+        <div style="color:var(--text3);font-size:0.75rem;margin-top:6px;font-family:var(--font-mono);">${a.postedBy} • ${a.date}</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="deleteAnnouncement(${i})" style="flex-shrink:0;">🗑</button>
+    </div>`).join('');
+}
+function deleteAnnouncement(index) {
+  const announces = getAnnouncements();
+  announces.splice(index, 1);
+  saveAnnouncements(announces);
+  renderHomeAnnouncements();
+  renderAdminAnnouncements();
+  showToast('Announcement deleted.', 'info');
+}
+
+// ============ PROMOTIONS ============
+function getUserPromotions(username) {
+  try { return JSON.parse(localStorage.getItem('gb_promos_' + username) || '[]'); } catch(e) { return []; }
+}
+function saveUserPromotions(username, promos) { localStorage.setItem('gb_promos_' + username, JSON.stringify(promos)); }
+function getPromoRequests() {
+  try { return JSON.parse(localStorage.getItem('gb_promo_requests') || '[]'); } catch(e) { return []; }
+}
+function savePromoRequests(reqs) { localStorage.setItem('gb_promo_requests', JSON.stringify(reqs)); }
+function getNextRank(currentRank) {
+  const idx = RANKS.findIndex(r => r.name === currentRank);
+  return idx >= 0 && idx < RANKS.length - 1 ? RANKS[idx + 1].name : null;
+}
+function updatePromoStatusCard() {
+  if (!currentUser) return;
+  const nextRank = getNextRank(currentUser.rank);
+  const nextRankEl = document.getElementById('promoNextRank');
+  const nextRankDetailEl = document.getElementById('promoNextRankDetail');
+  const badge = document.getElementById('promoStatusBadge');
+  const applyBtn = document.getElementById('promoApplyBtn');
+  const appliedMsg = document.getElementById('promoAppliedMsg');
+  if (nextRankEl) nextRankEl.textContent = nextRank || 'Max Rank';
+  if (nextRankDetailEl) nextRankDetailEl.textContent = nextRank || 'Max Rank — Highest rank achieved';
+  if (!nextRank) {
+    if (badge) badge.textContent = 'MAX RANK';
+    if (applyBtn) applyBtn.style.display = 'none';
+    if (appliedMsg) appliedMsg.style.display = 'none';
+    return;
+  }
+  const reqs = getPromoRequests();
+  const pending = reqs.find(r => r.username === currentUser.name && r.status === 'pending');
+  if (badge) badge.textContent = pending ? 'PENDING' : 'ELIGIBLE';
+  if (applyBtn) applyBtn.style.display = pending ? 'none' : 'inline-flex';
+  if (appliedMsg) appliedMsg.style.display = pending ? 'block' : 'none';
+}
+function renderPromotionHistory() {
+  if (!currentUser) return;
+  const tbody = document.getElementById('promotionHistory');
+  if (!tbody) return;
+  const promos = getUserPromotions(currentUser.name);
+  if (promos.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:16px;">No promotions yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = promos.map(p => `
+    <tr>
+      <td>${p.date}</td>
+      <td>${p.from}</td>
+      <td style="color:${p.type==='demotion'?'var(--red)':'var(--gold)'};">${p.to}</td>
+      <td>${p.by}</td>
+    </tr>`).join('');
+}
+function buildPromoRequests() {
+  const tbody = document.getElementById('promoRequestsTable');
+  if (!tbody) return;
+  const reqs = getPromoRequests().filter(r => r.status === 'pending');
+  if (reqs.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:16px;">No pending requests.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = reqs.map((r,i) => `
+    <tr>
+      <td><strong>${r.username}</strong></td>
+      <td style="color:var(--text2);">${r.currentRank}</td>
+      <td style="color:var(--gold);">${r.nextRank}</td>
+      <td style="display:flex;gap:6px;">
+        <button class="btn btn-sm btn-green" onclick="approvePromo('${r.username}')">✅ Approve</button>
+        <button class="btn btn-sm btn-danger" onclick="denyPromo('${r.username}')">✗ Deny</button>
+      </td>
+    </tr>`).join('');
+}
+function approvePromo(username) {
+  const reqs = getPromoRequests();
+  const req = reqs.find(r => r.username === username && r.status === 'pending');
+  if (!req) return;
+  req.status = 'approved';
+  savePromoRequests(reqs);
+  // Update user rank
+  const db = getDB();
+  if (!db[username]) return;
+  const oldRank = db[username].rank;
+  db[username].rank = req.nextRank;
+  db[username].rankLabel = req.nextRank.toUpperCase();
+  saveDB(db);
+  const sec = getSecDB();
+  if (sec[username.toLowerCase()]) { sec[username.toLowerCase()].rank = req.nextRank; saveSecDB(sec); }
+  // Save to user's promotion history
+  const promos = getUserPromotions(username);
+  promos.unshift({date: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), from: oldRank, to: req.nextRank, by: currentUser.name, type:'promotion'});
+  saveUserPromotions(username, promos);
+  // Post announcement
+  const announces = getAnnouncements();
+  announces.unshift({title:`🏆 Promotion: ${username}`, content:`Congratulations to ${username} who has been promoted from ${oldRank} to ${req.nextRank}!`, category:'promotion', postedBy: currentUser.name, date: new Date().toLocaleString()});
+  if (announces.length > 5) announces.pop();
+  saveAnnouncements(announces);
+  renderHomeAnnouncements();
+  // If user is currently logged in, update their session
+  if (currentUser && currentUser.name === username) {
+    currentUser.rank = req.nextRank;
+    currentUser.rankLabel = req.nextRank.toUpperCase();
+    document.getElementById('dashRank').textContent = 'Rank: ' + req.nextRank;
+    document.getElementById('dashRankBadge').textContent = req.nextRank.toUpperCase();
+    updatePromoStatusCard();
+    renderPromotionHistory();
+  }
+  addSysLog(`[PROMO] ${currentUser.name} approved promotion for ${username} → ${req.nextRank}`);
+  buildPromoRequests();
+  buildAdminUsers();
+  showToast(`${username} promoted to ${req.nextRank}!`, 'success');
+}
+function denyPromo(username) {
+  const reqs = getPromoRequests();
+  const req = reqs.find(r => r.username === username && r.status === 'pending');
+  if (!req) return;
+  req.status = 'denied';
+  savePromoRequests(reqs);
+  addSysLog(`[PROMO] ${currentUser.name} denied promotion for ${username}`);
+  buildPromoRequests();
+  showToast(`${username}'s promotion request denied.`, 'warning');
+}
+function addSysLog(msg) {
+  const logs = document.getElementById('sysLogs');
+  if (logs) {
+    const item = document.createElement('div');
+    item.className = 'activity-item';
+    item.innerHTML = `<div class="activity-dot" style="background:var(--blue2);"></div><div class="activity-text">${msg}</div><div class="activity-time">Now</div>`;
+    logs.insertBefore(item, logs.firstChild);
+  }
+  // Persist to activity log
+  const log = getActivityLog();
+  log.unshift({msg, time: new Date().toLocaleTimeString()});
+  if (log.length > 100) log.pop();
+  saveActivityLog(log);
+}
+
+// ============ EXPORT / CSV ============
+function toCSV(headers, rows) {
+  const escape = v => {
+    const s = String(v === undefined || v === null ? '' : v);
+    return s.includes(',') || s.includes('"') || s.includes('\n') ? `"${s.replace(/"/g,'""')}"` : s;
+  };
+  return [headers, ...rows].map(r => r.map(escape).join(',')).join('\r\n');
+}
+function downloadCSV(filename, csv) {
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+function exportCSV(type) {
+  let csv, filename;
+  if (type === 'users') {
+    const db = getDB();
+    const headers = ['Username','Rank','Rank Label','Division','Email','Join Date','Sessions','Points','Trainings','Status','Admin'];
+    const rows = Object.values(db).map(u => [
+      u.name, u.rank, u.rankLabel, u.division||'', u.email||'',
+      u.joined||'', u.sessions||0, u.points||0, u.trainings||0,
+      u.status||'active', u.admin ? 'Yes' : 'No'
+    ]);
+    csv = toCSV(headers, rows);
+    filename = 'global_bank_users.csv';
+  } else if (type === 'training') {
+    const log = getTrainingLog();
+    const headers = ['Date','Trainee','Trainer','Type','Result','Comments'];
+    const rows = log.map(e => [e.date||'', e.trainee||'', e.trainer||'', e.type||'', e.result||'', e.comments||'']);
+    csv = toCSV(headers, rows);
+    filename = 'global_bank_training_log.csv';
+  } else if (type === 'security') {
+    const sec = getSecDB();
+    const headers = ['Username','Status','Rank','Division','Join Date','Notes'];
+    const rows = Object.entries(sec).map(([k,v]) => [k, v.status||'', v.rank||'', v.division||'', v.joined||'', v.notes||'']);
+    csv = toCSV(headers, rows);
+    filename = 'global_bank_security_db.csv';
+  } else if (type === 'activity') {
+    const log = getActivityLog();
+    const headers = ['Time','Message'];
+    const rows = log.map(e => [e.time||'', e.msg||'']);
+    csv = toCSV(headers, rows);
+    filename = 'global_bank_activity_log.csv';
+  }
+  if (csv) {
+    downloadCSV(filename, csv);
+    showToast(`Downloaded ${filename}`, 'success');
+    addSysLog(`[EXPORT] ${currentUser ? currentUser.name : 'Admin'} exported ${type} data`);
+  }
+}
+function exportAll() {
+  ['users','training','security','activity'].forEach((t, i) => {
+    setTimeout(() => exportCSV(t), i * 400);
+  });
+  showToast('Exporting all 4 files...', 'success');
+}
+
+// ============ TOAST ============
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  const colors = {success:'var(--green)',error:'var(--red)',info:'var(--blue2)',warning:'var(--gold)'};
+  const bgs = {success:'rgba(0,255,157,0.1)',error:'rgba(255,64,96,0.1)',info:'rgba(0,191,255,0.1)',warning:'rgba(212,168,67,0.1)'};
+  t.style.background = bgs[type] || bgs.info;
+  t.style.borderColor = colors[type] || colors.info;
+  t.style.color = colors[type] || colors.info;
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+// ============ COUNTERS ============
+function animateCounter(id, target, suffix='') {
+  let count = 0;
+  const step = Math.ceil(target / 60);
+  const el = document.getElementById(id);
+  if (!el) return;
+  const timer = setInterval(() => {
+    count = Math.min(count + step, target);
+    el.textContent = count.toLocaleString() + suffix;
+    if (count >= target) clearInterval(timer);
+  }, 25);
+}
+function updateLiveStats() {
+  const db = getDB();
+  const total = Object.values(db).filter(u => !u.admin).length;
+  const trainingCount = getTrainingLog().length;
+  const el1 = document.getElementById('counter1');
+  const el5 = document.getElementById('counter5');
+  if (el1) el1.textContent = total;
+  if (el5) el5.textContent = trainingCount;
+}
+window.addEventListener('load', () => {
+  const db = getDB();
+  const total = Object.values(db).filter(u => !u.admin).length;
+  const trainingCount = getTrainingLog().length;
+  setTimeout(() => {
+    animateCounter('counter1', total || 0);
+    animateCounter('counter2', 0);
+    animateCounter('counter3', 0);
+    animateCounter('counter4', 0);
+    animateCounter('counter5', trainingCount || 0);
+  }, 400);
+  renderHomeAnnouncements();
+});
+
+// Close modal on backdrop click
+document.getElementById('divModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDivModal();
+});
+// Close notif on outside click
+document.addEventListener('click', (e) => {
+  const panel = document.getElementById('notifPanel');
+  if (panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('.notif-btn')) {
+    panel.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
